@@ -79,7 +79,7 @@ export function SwitchRow({
         disabled={disabled}
         onCheckedChange={(next) => onChange(next)}
         aria-describedby={hint ? `${id}-hint` : undefined}
-        className="relative h-7 w-[46px] shrink-0 rounded-[14px] bg-[#767676] transition-colors after:absolute after:-inset-2 data-checked:bg-primary data-disabled:opacity-50"
+        className="relative flex h-7 w-[46px] shrink-0 items-center rounded-[14px] bg-[#767676] transition-colors after:absolute after:-inset-2 data-checked:bg-primary data-disabled:opacity-50"
       >
         <SwitchPrimitive.Thumb className="block size-[22px] translate-x-[3px] rounded-full bg-white transition-transform data-checked:translate-x-[21px]" />
       </SwitchPrimitive.Root>
