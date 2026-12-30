@@ -1,6 +1,6 @@
 # Implementation checklist
 
-State on 30 December 2026.
+State on 31 December 2026.
 
 - **Tested**: screen, server, database, access rules and errors work together, and automatic tests cover it.
 - **Checked**: the same, tried in a browser by script or by hand, without a permanent test for all of it.
@@ -73,4 +73,4 @@ State on 30 December 2026.
 | Loading, empty and error screens | Checked |
 | Accessibility, 320 to 1440 pixels, less motion | Checked |
 | Security review | Done, see [security](security.md) |
-| Deployment | **Not done** |
+| Deployment | Live since 31 December 2026. The 15-minute scheduler isn't set up yet |

@@ -1,6 +1,6 @@
 # Deployment
 
-These are the steps for Supabase and Vercel. The live Supabase project has its schema since 31 December 2026; Orbit itself isn't deployed yet.
+These are the steps for Supabase and Vercel. The live Supabase project has its schema since 31 December 2026; Orbit runs at https://orbit-journeys.vercel.app since the same day.
 
 ## 1. Supabase
 

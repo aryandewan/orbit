@@ -11,7 +11,7 @@ These work against local or pretend services only.
 | Meta's deauthorize request | Meta doesn't document its format for Unified Login | Remove Orbit in Meta's settings and look for `meta.deauthorized` in the log |
 | Which id Meta sends when someone asks for deletion | Orbit compares it with all three ids it knows. If it's a fourth one, Orbit answers "nothing found" and deletes nothing | Do one real deletion request before launch |
 | Google sign-in | Not set up in Supabase | Try it after setting it up |
-| Vercel, the scheduler, and Orbit running on the hosted Supabase | The hosted database has the schema and refuses strangers, but the app hasn't run on it. The scheduler's SQL was tried on the local database and rolled back | [Deployment](deployment.md) |
+| The scheduler | Its SQL was tried on the local database and rolled back. Until it's set up, new Reels arrive once a day | [Set it up](deployment.md#3-the-scheduler) |
 | Browsers other than Chrome, and screen readers with a person | Only automatic accessibility checks and Chrome were used | Try Safari on an iPhone first: most visitors come from Instagram |
 
 ## Before a public launch

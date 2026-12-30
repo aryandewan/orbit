@@ -18,3 +18,6 @@ export function appUrl(path = "/"): string {
 export function appHost(): string {
   return new URL(appUrl()).host;
 }
+
+/** A long host gets a line of its own above the name, so the name always has room. */
+export const hasLongHost = () => appHost().length > 12;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { appHost } from "@/config/site";
+import { appHost, hasLongHost } from "@/config/site";
 import { useTypedEarly } from "@/hooks/use-typed-early";
 import { cn } from "@/lib/utils";
 import { cleanUsername, usernameSchema } from "../schemas";
@@ -79,8 +79,13 @@ export function AddressField({
       <label htmlFor={id} className="sr-only">
         Your address
       </label>
-      <div className="flex h-[66px] items-center rounded-2xl bg-input px-4 text-[26px] tracking-[-0.04em] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring nav:h-[76px] nav:px-5 nav:text-[32px]">
-        <span className="shrink-0 text-muted-foreground" aria-hidden>
+      <div
+        className={cn(
+          "flex rounded-2xl bg-input px-4 text-[26px] tracking-[-0.04em] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring nav:px-5 nav:text-[32px]",
+          hasLongHost() ? "h-[84px] flex-col pt-3 nav:h-[96px] nav:pt-3.5" : "h-[66px] items-center nav:h-[76px]",
+        )}
+      >
+        <span className={cn("shrink-0 text-muted-foreground", hasLongHost() && "text-[15px] tracking-normal")} aria-hidden>
           {appHost()}/
         </span>
         <input
@@ -95,7 +100,7 @@ export function AddressField({
           autoFocus={autoFocus}
           aria-describedby={`${id}-note`}
           aria-invalid={bad || undefined}
-          className="h-full min-w-0 flex-1 bg-transparent outline-none"
+          className="h-full min-h-0 w-full min-w-0 flex-1 bg-transparent outline-none"
         />
       </div>
       <p

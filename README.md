@@ -9,11 +9,10 @@ Orbit gives creators one public page made of blocks they arrange themselves, and
 
 ## Where it stands
 
-Everything in the [MVP scope](docs/scope.md) is built and tested on a local database and a pretend Meta server. Three things are **not** proven yet:
+Everything in the [MVP scope](docs/scope.md) is built and tested on a local database and a pretend Meta server. It runs at [orbit-journeys.vercel.app](https://orbit-journeys.vercel.app). Two things are **not** proven yet:
 
 - Connecting a real Instagram account from inside the app. It needs the Meta app's credentials.
 - Connecting accounts that have no role on the Meta app. It needs [Meta's approval](docs/instagram.md#getting-approved-by-meta).
-- A hosted deployment. Nothing has been deployed.
 
 The full list is in [known limitations](docs/limitations.md).
 

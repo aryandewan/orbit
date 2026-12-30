@@ -3,7 +3,8 @@
 import { createContext, use, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { appHost } from "@/config/site";
+import { appHost, hasLongHost } from "@/config/site";
+import { cn } from "@/lib/utils";
 import { addressMessages, useAddress } from "@/features/auth/components/address-field";
 import { useTypedEarly } from "@/hooks/use-typed-early";
 
@@ -77,10 +78,15 @@ export function HeroClaim() {
         {...form}
         className="relative z-5 mx-5 mt-6 flex items-center rounded-[17px] bg-card py-1.5 pr-1.5 pl-5 text-left text-[18px] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring nav:mx-auto nav:mt-8 nav:w-[410px]"
       >
-        <label htmlFor={field.id} className="shrink-0 text-muted-foreground">
-          {appHost()}/<span className="sr-only">your name</span>
-        </label>
-        <input {...field} className="h-[46px] min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#707070]" />
+        <div className={cn("flex min-w-0 flex-1", hasLongHost() ? "flex-col pt-1" : "items-center")}>
+          <label htmlFor={field.id} className={cn("shrink-0 text-muted-foreground", hasLongHost() && "text-sm leading-[1.2]")}>
+            {appHost()}/<span className="sr-only">your name</span>
+          </label>
+          <input
+            {...field}
+            className={cn("w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#707070]", hasLongHost() ? "h-[34px]" : "h-[46px]")}
+          />
+        </div>
         <Button type="submit">Claim it</Button>
       </form>
       <p {...note} className={`${note.className} relative z-5`}>

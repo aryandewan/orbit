@@ -506,7 +506,8 @@
     "production": {
       "project_id": "aqxgbtjcaxjjeeeusjhr",
       "auth": {
-        "additional_redirect_urls": [],
+        "site_url": "https://orbit-journeys.vercel.app",
+        "additional_redirect_urls": ["https://orbit-journeys.vercel.app/**"],
         "rate_limit": {
           // Supabase counts by network address, and all of Orbit's visitors
           // share the server's. Orbit has its own limits for each visitor.
