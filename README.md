@@ -9,12 +9,11 @@ Orbit gives creators one public page made of blocks they arrange themselves, and
 
 ## Where it stands
 
-Everything in the [MVP scope](docs/scope.md) is built and tested on a local database and a pretend Meta server. It runs at [orbit-journeys.vercel.app](https://orbit-journeys.vercel.app). Two things are **not** proven yet:
+Everything in the [MVP scope](docs/scope.md) is built and tested. It runs at [orbit-journeys.vercel.app](https://orbit-journeys.vercel.app), with a real Instagram account connected: its Reels came in, Orbit found the series in them, and the journey is on a public page.
 
-- Connecting a real Instagram account from inside the app. It needs the Meta app's credentials.
-- Connecting accounts that have no role on the Meta app. It needs [Meta's approval](docs/instagram.md#getting-approved-by-meta).
+For now only people with a role on the Meta app can connect Instagram. Everyone else needs [Meta's approval](docs/instagram.md#getting-approved-by-meta) first.
 
-The full list is in [known limitations](docs/limitations.md).
+What still hasn't been tried is in [known limitations](docs/limitations.md).
 
 ## Run it
 

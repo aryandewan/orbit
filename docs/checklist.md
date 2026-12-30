@@ -4,6 +4,7 @@ State on 31 December 2026.
 
 - **Tested**: screen, server, database, access rules and errors work together, and automatic tests cover it.
 - **Checked**: the same, tried in a browser by script or by hand, without a permanent test for all of it.
+- **Proven**: tested, and it also worked with a real Instagram account on the live site.
 - **Not proven**: built, and only tried against something pretend.
 
 ## Foundation
@@ -27,10 +28,10 @@ State on 31 December 2026.
 
 | | State |
 | --- | --- |
-| Login address, `state`, callback, code exchange | Tested, **not proven** with the real Meta |
+| Login address, `state`, callback, code exchange | Proven |
 | Choosing between accounts, every way it can fail | Tested, not proven |
 | Encrypted tokens | Tested |
-| First import, paging, only Reels | Tested, not proven |
+| First import, paging, only Reels | Proven |
 | Checks on a schedule, resuming, one at a time, limits, retries | Tested, not proven |
 | Edited captions, deleted Reels | Tested, not proven |
 | Reconnect, disconnect, delete | Tested, not proven |
@@ -41,7 +42,7 @@ State on 31 December 2026.
 
 | | State |
 | --- | --- |
-| Finding series, episode numbers, confidence, reasons | Tested |
+| Finding series, episode numbers, confidence, reasons | Proven, on one account |
 | Confirming, renaming, leaving out, turning down | Tested |
 | Corrections that stay | Tested |
 | New Reels join by themselves, unsure ones ask | Tested |
@@ -57,7 +58,7 @@ State on 31 December 2026.
 | Nine blocks | Checked, schemas tested |
 | Pictures: checks, limits, tidying up | Checked |
 | Public page and journey pages | Tested |
-| Covers from Meta | Not proven |
+| Covers from Meta | Proven |
 
 ## Everything else
 

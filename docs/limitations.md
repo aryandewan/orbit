@@ -6,8 +6,8 @@ These work against local or pretend services only.
 
 | What | Why | What to do |
 | --- | --- | --- |
-| Connecting Instagram inside Orbit | No app credentials were available while building | [First real test](instagram.md#setting-up-the-meta-app) with the founder's account |
-| Covers on public pages | Covers load straight from Meta's servers. Nobody has checked that Meta allows that for these addresses | Look at a public page after the first import. If covers don't load, visitors see a drawn cover with the episode number, and the page still works |
+| Reconnecting and disconnecting Instagram | Only the first connection and import were done with the real Meta | Disconnect in settings, then connect again |
+| Edited, deleted and new Reels | The real account has only been read once so far | Post a Reel in a series and see it arrive |
 | Meta's deauthorize request | Meta doesn't document its format for Unified Login | Remove Orbit in Meta's settings and look for `meta.deauthorized` in the log |
 | Which id Meta sends when someone asks for deletion | Orbit compares it with all three ids it knows. If it's a fourth one, Orbit answers "nothing found" and deletes nothing | Do one real deletion request before launch |
 | Google sign-in | Not set up in Supabase | Try it after setting it up |
@@ -27,7 +27,7 @@ These work against local or pretend services only.
 - Orbit reads captions, not videos. An episode number that is only said or shown isn't found.
 - "S1 E1" and "S2 E1" end up in one journey.
 - The words for "Day" and "Episode" are English.
-- The rules were tuned on invented captions. Expect to adjust them after the first real accounts.
+- The rules were tuned on invented captions and have met one real account. There, every numbered Reel of the series was found with the right number. Captions with only "Day 3" and no series name were put forward as unsure. Expect to adjust the rules after more accounts.
 - Only Reels count. Photos and carousels are skipped.
 
 **Syncing**
@@ -41,7 +41,8 @@ These work against local or pretend services only.
 
 - A missing page answers 200 with `noindex`, not 404 ([why](architecture.md#missing-pages-answer-200)).
 - With several running instances, a change can take about a minute to show everywhere. A shared link's preview image can lag as long.
-- Reel covers and YouTube posters load from Meta and Google, who can see the visitor's request. The privacy page says so.
+- Reel covers load straight from Meta's servers. If one doesn't load, visitors see a drawn cover with the episode number.
+- Covers come from Meta and YouTube posters from Google, so both can see the visitor's request. The privacy page says so.
 - When someone changes their address, the old one is free at once. Old links stop working and someone else can take it.
 
 **Accounts**

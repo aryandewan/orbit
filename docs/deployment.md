@@ -87,12 +87,12 @@ To check: after the first run, `select status, finished_at from public.sync_jobs
 
 ## 4. Meta
 
-Follow [setting up the Meta app](instagram.md#setting-up-the-meta-app) with the real address, then do the first real test with the founder's account.
+Follow [setting up the Meta app](instagram.md#setting-up-the-meta-app) with the real address, then connect an account that has a role on the app.
 
 ## 5. Before telling anyone
 
 - [ ] Sign up with a new email, confirm it on the same device and on another one, reset the password.
-- [ ] Connect a real Instagram account. Check the covers on a public page, in a private window.
+- [x] Connect a real Instagram account. Check the covers on a public page, in a private window.
 - [ ] Post a Reel in a series and see it arrive.
 - [ ] Remove Orbit in Meta's settings and see Orbit ask to reconnect.
 - [ ] Ask Meta to delete the data and open the confirmation address.

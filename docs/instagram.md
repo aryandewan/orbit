@@ -2,7 +2,7 @@
 
 Orbit uses Meta's official API through **Unified Login** (Facebook Login for Business). It reads the account's id and name, and its Reels. Nothing else.
 
-> **What has been proven.** The founder's Postman request returned 25 real Reels, and paging worked. The code sends that same request. The whole flow inside Orbit has only run against a pretend Meta server that follows Meta's documentation. It still has to be tried with the real app's credentials.
+> **What has been proven.** On 31 December 2026 the founder's account was connected on the live site. Login, code exchange, account lookup and the first import worked: 41 posts over two pages, 39 of them Reels, all with a cover and a caption. Covers load for visitors who aren't signed in. Reconnecting, disconnecting, later checks and Meta's two callbacks have only run against the pretend Meta server.
 
 ## What Orbit asks for and what it does with it
 
@@ -21,14 +21,14 @@ This is **not** the older `instagram_business_basic` flow. Tutorials for that fl
    - Token type: **system-user access token**.
    - Permissions: only the two above. Untick comments, publishing and ads.
    - Token expiry: "never" means creators don't have to reconnect. With 60 days they are asked to reconnect when it runs out.
-2. Add the redirect URI: `https://<your address>/api/integrations/instagram/callback`. It has to match `META_REDIRECT_URI` to the letter, and has to be `https`.
+2. Add the redirect URI: `https://<your address>/api/integrations/instagram/callback`. The field is called **Redirect URL** and is part of the configuration (Use cases, Manage messaging & content on Instagram, API setup with Unified login, Configure your app). It has to match `META_REDIRECT_URI` to the letter, and has to be `https`.
 3. Add the callbacks:
    - Deauthorize: `https://<your address>/api/integrations/instagram/deauthorize`
    - Data deletion: `https://<your address>/api/integrations/instagram/data-deletion`
 4. Add the privacy policy (`/privacy`) and terms (`/terms`) addresses.
 5. Copy the app id, app secret and configuration id into the environment. See [setup](setup.md#environment-variables).
 
-**The first real test:** connect the founder's own account from `/onboarding/instagram`. Check that the Reels arrive, that covers show on the public page, and that disconnecting works.
+**After setting it up:** connect an account that has a role on the Meta app from `/onboarding/instagram`. Check that the Reels arrive, that covers show on the public page, and that disconnecting works.
 
 ## Connecting, step by step
 
@@ -94,7 +94,7 @@ Something has to call `GET /api/cron/sync` with `Authorization: Bearer <SYNC_JOB
 - **Remove Orbit at Meta** calls the deauthorize address: the token goes, the page stays.
 - **Ask Meta to delete the data** calls the data deletion address: everything from Instagram is erased, journeys included. Meta gets a code, and `/data-deletion/<code>` shows the state.
 
-Both callbacks accept only requests signed with the app secret. Meta documents the format for data deletion. It doesn't document it for deauthorizing with Unified Login, so Orbit assumes it is the same. Check this in the first real test.
+Both callbacks accept only requests signed with the app secret. Meta documents the format for data deletion. It doesn't document it for deauthorizing with Unified Login, so Orbit assumes it is the same. This still has to be checked with the real Meta.
 
 Meta documents no way to revoke a Unified Login token from Orbit's side. The disconnect screen says where to remove Orbit at Meta.
 
