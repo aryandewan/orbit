@@ -1,0 +1,76 @@
+# Implementation checklist
+
+State on 30 December 2026.
+
+- **Tested**: screen, server, database, access rules and errors work together, and automatic tests cover it.
+- **Checked**: the same, tried in a browser by script or by hand, without a permanent test for all of it.
+- **Not proven**: built, and only tried against something pretend.
+
+## Foundation
+
+| | State |
+| --- | --- |
+| Schema, access rules, checked functions | Tested |
+| Environment checks, security headers, logging | Tested |
+| Shared interface parts, twelve looks | Checked |
+
+## Accounts and onboarding
+
+| | State |
+| --- | --- |
+| Sign-up, confirmation, sign-in, reset | Tested |
+| Claiming an address; reserved words; two people at once | Tested |
+| Google sign-in | Not proven |
+| Onboarding with and without Instagram | Tested |
+
+## Instagram
+
+| | State |
+| --- | --- |
+| Login address, `state`, callback, code exchange | Tested, **not proven** with the real Meta |
+| Choosing between accounts, every way it can fail | Tested, not proven |
+| Encrypted tokens | Tested |
+| First import, paging, only Reels | Tested, not proven |
+| Checks on a schedule, resuming, one at a time, limits, retries | Tested, not proven |
+| Edited captions, deleted Reels | Tested, not proven |
+| Reconnect, disconnect, delete | Tested, not proven |
+| Deauthorize and data deletion from Meta | Tested, not proven |
+| Meta App Review and Business Verification | **Not started. The founder's to do** |
+
+## Journeys
+
+| | State |
+| --- | --- |
+| Finding series, episode numbers, confidence, reasons | Tested |
+| Confirming, renaming, leaving out, turning down | Tested |
+| Corrections that stay | Tested |
+| New Reels join by themselves, unsure ones ask | Tested |
+| Order, with gaps kept | Tested |
+| Visibility: on my page, link only, only me | Tested |
+
+## Pages
+
+| | State |
+| --- | --- |
+| Editor: add, move, copy, hide, remove, resize, undo | Checked, logic tested |
+| Drafts, two tabs at once, publishing, taking down | Tested |
+| Nine blocks | Checked, schemas tested |
+| Pictures: checks, limits, tidying up | Checked |
+| Public page and journey pages | Tested |
+| Covers from Meta | Not proven |
+
+## Everything else
+
+| | State |
+| --- | --- |
+| Landing page | Checked |
+| Analytics | Tested |
+| Settings: password, email, sessions, export, deletion | Checked, sessions and deletion tested |
+| Privacy: page on or off, search engines | Tested |
+| Reporting a page | Checked |
+| Privacy, terms, data deletion, accessibility pages | Checked. **Need a lawyer** |
+| Sitemap, robots, social cards | Checked |
+| Loading, empty and error screens | Checked |
+| Accessibility, 320 to 1440 pixels, less motion | Checked |
+| Security review | Done, see [security](security.md) |
+| Deployment | **Not done** |

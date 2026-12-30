@@ -1,0 +1,62 @@
+# Known limitations
+
+## Not tested against the real thing
+
+These work against local or pretend services only.
+
+| What | Why | What to do |
+| --- | --- | --- |
+| Connecting Instagram inside Orbit | No app credentials were available while building | [First real test](instagram.md#setting-up-the-meta-app) with the founder's account |
+| Covers on public pages | Covers load straight from Meta's servers. Nobody has checked that Meta allows that for these addresses | Look at a public page after the first import. If covers don't load, visitors see a drawn cover with the episode number, and the page still works |
+| Meta's deauthorize request | Meta doesn't document its format for Unified Login | Remove Orbit in Meta's settings and look for `meta.deauthorized` in the log |
+| Which id Meta sends when someone asks for deletion | Orbit compares it with all three ids it knows. If it's a fourth one, Orbit answers "nothing found" and deletes nothing | Do one real deletion request before launch |
+| Google sign-in | Not set up in Supabase | Try it after setting it up |
+| Hosted Supabase, Vercel, the scheduler | Nothing has been deployed. The scheduler's SQL was tried on the local database and rolled back | [Deployment](deployment.md) |
+| Browsers other than Chrome, and screen readers with a person | Only automatic accessibility checks and Chrome were used | Try Safari on an iPhone first: most visitors come from Instagram |
+
+## Before a public launch
+
+- **Meta's approval.** Until then only people with a role on the Meta app can connect. The landing page promises it to everyone. See [getting approved](instagram.md#getting-approved-by-meta), including the open question about the message permission.
+- **The legal pages** describe what the code does. They weren't written by a lawyer, and don't name a company.
+- **`NEXT_PUBLIC_CONTACT_EMAIL`** has to be set, or the legal pages have no contact.
+
+## How it behaves
+
+**Journeys**
+
+- Orbit reads captions, not videos. An episode number that is only said or shown isn't found.
+- "S1 E1" and "S2 E1" end up in one journey.
+- The words for "Day" and "Episode" are English.
+- The rules were tuned on invented captions. Expect to adjust them after the first real accounts.
+- Only Reels count. Photos and carousels are skipped.
+
+**Syncing**
+
+- New Reels arrive within about 75 minutes with the recommended schedule. Meta offers no notice of new posts that Orbit could use here.
+- A deleted Reel disappears at the next full check, within a day.
+- The import screen counts Reels as they come in but can't say how many are left. Meta doesn't tell.
+- 10,000 posts for each account at most.
+
+**Public pages**
+
+- A missing page answers 200 with `noindex`, not 404 ([why](architecture.md#missing-pages-answer-200)).
+- With several running instances, a change can take about a minute to show everywhere. A shared link's preview image can lag as long.
+- Reel covers and YouTube posters load from Meta and Google, who can see the visitor's request. The privacy page says so.
+- When someone changes their address, the old one is free at once. Old links stop working and someone else can take it.
+
+**Accounts**
+
+- A confirmation link opened on another device asks for the password instead of signing in. This is [on purpose](security.md#signing-in).
+- After "sign out everywhere else", an open page elsewhere can still be read for up to 15 minutes. It can't change anything.
+
+**Analytics**
+
+- Days are in UTC. Numbers are kept for 400 days.
+- Someone who comes back within 30 minutes counts once. Robots aren't counted as far as they can be recognised.
+- These are Orbit's numbers, not Instagram's.
+
+**Running it**
+
+- Reports are read in the database. There is no admin screen.
+- The landing page shows screenshots of the looks. Remake them when a look changes.
+- `next build` warns about a `package-lock.json` outside the project if there is one in a parent folder. It's harmless.

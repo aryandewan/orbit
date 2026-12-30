@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Orbit
 
-## Getting Started
+**Your digital world, in one place.**
 
-First, run the development server:
+Orbit gives creators one public page made of blocks they arrange themselves, and sorts the Reels they already post on Instagram into journeys people can follow from the start: Road to Radiant, 100 Days of Coding, and so on. Nobody has to publish anything twice.
+
+- **Express.** A page at `/username` with nine kinds of block and twelve looks.
+- **Document.** Connect Instagram, and Orbit finds the series in your Reels, reads the episode numbers and keeps the journey up to date.
+
+## Where it stands
+
+Everything in the [MVP scope](docs/scope.md) is built and tested on a local database and a pretend Meta server. Three things are **not** proven yet:
+
+- Connecting a real Instagram account from inside the app. It needs the Meta app's credentials.
+- Connecting accounts that have no role on the Meta app. It needs [Meta's approval](docs/instagram.md#getting-approved-by-meta).
+- A hosted deployment. Nothing has been deployed.
+
+The full list is in [known limitations](docs/limitations.md).
+
+## Run it
+
+You need Node 22.18 or newer (built and tested on 24) and Docker, for the local database.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run db:start              # local Supabase; applies every migration
+cp .env.example .env.local    # then fill it in, see docs/setup.md
+npm run dev:fake-meta         # http://localhost:3000, with a pretend Instagram
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run dev` does the same with the real Meta settings from `.env.local`. Emails from sign-up and password resets arrive at http://127.0.0.1:54324.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Dev server |
+| `npm run dev:fake-meta` | Dev server together with the pretend Meta |
+| `npm run build`, `npm start` | Production build, and serving it |
+| `npm run lint`, `npm run typecheck` | ESLint; route types and TypeScript |
+| `npm run test:unit` | Fast tests, nothing else needed |
+| `npm run test:integration` | Tests against the local database |
+| `npm run test:e2e` | Whole journeys in Chrome, on a production build |
+| `npm run db:start`, `db:stop`, `db:reset` | Local Supabase. `db:reset` **erases** the local database and rebuilds it |
+| `npm run db:types` | Rewrites `types/database.ts` after a migration |
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| | |
+| --- | --- |
+| [Scope](docs/scope.md) | What the MVP does, and what was left out on purpose |
+| [Setup](docs/setup.md) | Local development and every environment variable |
+| [Architecture](docs/architecture.md) | How the code is organised, rendered and cached |
+| [Database](docs/database.md) | Tables, access rules, functions, migrations, retention |
+| [Blocks](docs/widgets.md) | How widgets work and how to add one |
+| [Instagram](docs/instagram.md) | Unified Login, the callback, syncing, Meta App Review |
+| [Journeys](docs/journeys.md) | How series are found, scored and corrected |
+| [Security](docs/security.md) | What protects what |
+| [Testing](docs/testing.md) | What is covered and how to run it |
+| [Deployment](docs/deployment.md) | Supabase, Vercel and the scheduler, step by step |
+| [Dependencies](docs/dependencies.md) | What each package is for |
+| [Known limitations](docs/limitations.md) | What to know before launch |
+| [Checklist](docs/checklist.md) | Every requirement and its state |
