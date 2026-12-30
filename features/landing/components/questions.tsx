@@ -12,7 +12,7 @@ const questions = [
   },
   {
     q: "Which Instagram accounts work?",
-    a: "Creator and business accounts. Instagram doesn’t let other apps read personal ones. You can switch for free in the Instagram app.",
+    a: "Creator and business accounts. Instagram doesn’t let other apps read personal ones. You can switch for free in the Instagram app, but a private account becomes public.",
   },
   {
     q: "What if it groups the wrong Reels?",

@@ -5,3 +5,6 @@ const apps = /Instagram|Barcelona|FBA[NV]\/|FB_IAB|TikTok|musical_ly|BytedanceWe
  * sign-in away there ("disallowed_useragent").
  */
 export const isInsideApp = (userAgent: string) => apps.test(userAgent);
+
+/** A script that hides one element inside other apps, before anything is painted. */
+export const hideInsideApps = (id: string) => `if(${apps}.test(navigator.userAgent))document.getElementById(${JSON.stringify(id)}).hidden=true`;

@@ -4,7 +4,7 @@ State on 31 December 2026.
 
 - **Tested**: screen, server, database, access rules and errors work together, and automatic tests cover it.
 - **Checked**: the same, tried in a browser by script or by hand, without a permanent test for all of it.
-- **Proven**: tested, and it also worked with a real Instagram account on the live site.
+- **Proven**: tested, and it also worked with a real account on the live site.
 - **Not proven**: built, and only tried against something pretend.
 
 ## Foundation
@@ -21,7 +21,7 @@ State on 31 December 2026.
 | --- | --- |
 | Sign-up, confirmation, sign-in, reset | Tested |
 | Claiming an address; reserved words; two people at once | Tested |
-| Google sign-in | Way out and back tested, not proven |
+| Google sign-in | Proven |
 | Onboarding with and without Instagram | Tested |
 
 ## Instagram
@@ -68,7 +68,7 @@ State on 31 December 2026.
 | Invitation on pages, journeys and after the last episode, in twelve looks | Tested, looks checked |
 | Different words for people who are signed in | Tested |
 | Where a new creator came from, by email | Tested |
-| The same, by Google | Tested up to Google, not proven |
+| The same, by Google | Tested, not proven |
 | Nobody counted twice, or for inviting themselves | Tested |
 | The report | Tested |
 

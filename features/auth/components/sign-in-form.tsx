@@ -8,7 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { ErrorNote, Field, Input } from "@/components/ui/field";
 import { useServerAction } from "@/hooks/use-server-action";
 import { signIn } from "../actions";
-import { GoogleButton } from "./google-button";
+import { GoogleElsewhere, GoogleFirst } from "./google-first";
 import { CheckEmail } from "./sign-up-form";
 
 const news: Record<string, string> = {
@@ -50,8 +50,10 @@ export function SignInForm({ google }: { google: boolean }) {
         onValue={(value) => setDone(news[value])}
       />
       <FlowTitle lead={done}>Sign in</FlowTitle>
+      {notice && !problem ? <ErrorNote>{notice}</ErrorNote> : null}
+      {google ? <GoogleFirst next={next} /> : null}
       <form onSubmit={submit} className="grid grid-cols-1 gap-[18px]" noValidate>
-        {problem ? <ErrorNote>{problem.message}</ErrorNote> : notice ? <ErrorNote>{notice}</ErrorNote> : null}
+        {problem ? <ErrorNote>{problem.message}</ErrorNote> : null}
         <Field label="Email">
           {(control) => (
             <Input
@@ -92,8 +94,8 @@ export function SignInForm({ google }: { google: boolean }) {
               {wrong ? "Reset password" : "Forgot password"}
             </Link>
           )}
-          {google ? <GoogleButton next={next} /> : null}
         </div>
+        {google ? <GoogleElsewhere /> : null}
       </form>
     </>
   );

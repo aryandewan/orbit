@@ -6,7 +6,7 @@ import { readSource } from "@/features/growth/source";
 import { footFor, inviteFor, journeysFor, VISITOR, type Viewer } from "@/features/growth/viewer";
 import { journeyUnit, upcomingName } from "@/features/journeys/episode-title";
 import { toEpisodes } from "@/features/journeys/showcase";
-import { isInsideApp } from "@/lib/in-app-browser";
+import { hideInsideApps, isInsideApp } from "@/lib/in-app-browser";
 
 process.env.INTEGRATION_ENCRYPTION_KEY ??= Buffer.alloc(32, 7).toString("base64");
 afterEach(() => vi.unstubAllEnvs());
@@ -93,6 +93,16 @@ describe("browsers inside other apps", () => {
       `${phone} CriOS/143.0.0.0 Mobile/15E148 Safari/604.1`,
       `${android}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36`,
     ]) expect(isInsideApp(agent), agent).toBe(false);
+  });
+
+  it("get the same answer from the script that runs before React", () => {
+    const run = (userAgent: string) => {
+      const box = { hidden: false };
+      new Function("navigator", "document", hideInsideApps("_r_1_"))({ userAgent }, { getElementById: (id: string) => (id === "_r_1_" ? box : null) });
+      return box.hidden;
+    };
+    expect(run(`${phone} Mobile/23A341 [FBAN/FBIOS;FBAV/530.0.0.38.93]`)).toBe(true);
+    expect(run(`${phone} Version/19.0 Mobile/15E148 Safari/604.1`)).toBe(false);
   });
 });
 

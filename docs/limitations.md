@@ -10,7 +10,7 @@ These work against local or pretend services only.
 | Edited and deleted Reels | New Reels came in by themselves. Nothing was edited or deleted yet | Change a caption and see it arrive |
 | Meta's deauthorize request | Meta doesn't document its format for Unified Login | Remove Orbit in Meta's settings and look for `meta.deauthorized` in the log |
 | Which id Meta sends when someone asks for deletion | Orbit compares it with all three ids it knows. If it's a fourth one, Orbit answers "nothing found" and deletes nothing | Do one real deletion request before launch |
-| Google sign-in | Set up, and Google accepts the link. Nobody has signed in with it on the live site yet | Sign up once with a Google account |
+| Google sign-up from an invitation | Signing up with Google works on the live site. Nobody has done it there after tapping an invitation | Do it once and look at the [report](growth.md#reading-the-numbers) |
 | Browsers other than Chrome, and screen readers with a person | Only automatic accessibility checks and Chrome were used | Try Safari on an iPhone first: most visitors come from Instagram |
 
 ## Before a public launch

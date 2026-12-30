@@ -11,7 +11,7 @@ import { sourceHere } from "@/features/growth/link";
 import { useServerAction } from "@/hooks/use-server-action";
 import { resendConfirmation, signUp } from "../actions";
 import { AddressField, useAddress } from "./address-field";
-import { GoogleButton } from "./google-button";
+import { GoogleFirst } from "./google-first";
 
 export function SignUpForm({ google, heading }: { google: boolean; heading: ReactNode }) {
   const address = useAddress();
@@ -48,6 +48,7 @@ export function SignUpForm({ google, heading }: { google: boolean; heading: Reac
           {/* The name typed on the landing page, unless they've already started on another. */}
           <FromAddress name="u" onValue={(name) => address.value || address.setValue(name)} />
           {heading}
+          {google ? <GoogleFirst source={sourceHere} /> : null}
           <form onSubmit={submit} className="grid grid-cols-1 gap-[18px]" noValidate>
             <AddressField
               address={address}
@@ -93,7 +94,6 @@ export function SignUpForm({ google, heading }: { google: boolean; heading: Reac
               >
                 {pending ? "Creating your page…" : "Create my page"}
               </Button>
-              {google ? <GoogleButton source={sourceHere} /> : null}
             </div>
           </form>
           <p className="text-small text-muted-foreground">

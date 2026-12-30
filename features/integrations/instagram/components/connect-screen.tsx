@@ -41,7 +41,18 @@ export function ConnectScreen({ state, from, address, handle, accounts }: Props)
   const screens: Record<ConnectState, { title: string; lead: ReactNode; extra?: ReactNode; actions?: ReactNode }> = {
     before: {
       title: "Connect Instagram",
-      lead: "You’ll sign in on a page run by Meta, who make Instagram, and come straight back. It works with creator and business accounts.",
+      lead: "You’ll sign in on a page run by Meta, who make Instagram, and come straight back.",
+      extra: (
+        <div className="grid gap-1.5 rounded-2xl bg-input px-5 py-4">
+          <h2 className="font-medium">Only for creator and business accounts</h2>
+          <p className="text-muted-foreground">
+            Instagram doesn’t share Reels from personal accounts, so Meta may ask you to switch yours. You keep your posts and followers, but a private account becomes public.
+          </p>
+          <p className="text-muted-foreground">
+            {from === "settings" ? "Rather not? Everything else on your page works without it." : "Rather not? Choose “Not now”. Everything else on your page works without it."}
+          </p>
+        </div>
+      ),
       actions: (
         <>
           {go("Continue to Instagram")}
@@ -89,7 +100,7 @@ export function ConnectScreen({ state, from, address, handle, accounts }: Props)
     },
     no_account: {
       title: "No creator account there",
-      lead: "Instagram only shares Reels from creator and business accounts, and only the ones you tick on its page. Switching a personal account keeps your posts and your followers.",
+      lead: "Instagram only shares Reels from creator and business accounts, and only the ones you tick on its page. Switching a personal account keeps your posts and your followers, but a private account becomes public.",
       extra: (
         <ol className="grid list-decimal gap-2 pl-5 marker:text-muted-foreground">
           <li>Open Instagram, then Settings.</li>
