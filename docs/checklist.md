@@ -21,7 +21,7 @@ State on 31 December 2026.
 | --- | --- |
 | Sign-up, confirmation, sign-in, reset | Tested |
 | Claiming an address; reserved words; two people at once | Tested |
-| Google sign-in | Not proven |
+| Google sign-in | Way out and back tested, not proven |
 | Onboarding with and without Instagram | Tested |
 
 ## Instagram
@@ -32,7 +32,8 @@ State on 31 December 2026.
 | Choosing between accounts, every way it can fail | Tested, not proven |
 | Encrypted tokens | Tested |
 | First import, paging, only Reels | Proven |
-| Checks on a schedule, resuming, one at a time, limits, retries | Tested, not proven |
+| Checks on a schedule, new Reels arriving by themselves | Proven |
+| Resuming, one at a time, limits, retries | Tested, not proven |
 | Edited captions, deleted Reels | Tested, not proven |
 | Reconnect, disconnect, delete | Tested, not proven |
 | Deauthorize and data deletion from Meta | Tested, not proven |
@@ -60,6 +61,17 @@ State on 31 December 2026.
 | Public page and journey pages | Tested |
 | Covers from Meta | Proven |
 
+## From visitor to creator
+
+| | State |
+| --- | --- |
+| Invitation on pages, journeys and after the last episode, in twelve looks | Tested, looks checked |
+| Different words for people who are signed in | Tested |
+| Where a new creator came from, by email | Tested |
+| The same, by Google | Tested up to Google, not proven |
+| Nobody counted twice, or for inviting themselves | Tested |
+| The report | Tested |
+
 ## Everything else
 
 | | State |
@@ -74,4 +86,4 @@ State on 31 December 2026.
 | Loading, empty and error screens | Checked |
 | Accessibility, 320 to 1440 pixels, less motion | Checked |
 | Security review | Done, see [security](security.md) |
-| Deployment | Live since 31 December 2026. The 15-minute scheduler isn't set up yet |
+| Deployment | Live since 31 December 2026, with the 15-minute scheduler |

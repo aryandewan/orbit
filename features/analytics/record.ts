@@ -3,17 +3,19 @@ import { appHost } from "@/config/site";
 import { errorName, log } from "@/lib/log";
 import { clientIp, pseudonym } from "@/lib/security/request";
 import type { createAdminClient } from "@/lib/supabase/admin";
-import type { EventKind, VisitEvent } from "./events";
+import type { EventKind, InviteKind, VisitEvent } from "./events";
 
 const MINUTE = 60_000;
 /** The same person doing the same thing again inside this time counts once. */
-const window: Record<EventKind, number> = {
+const window: Record<EventKind | InviteKind, number> = {
   profile_view: 30 * MINUTE,
   journey_view: 30 * MINUTE,
   episode_open: 30 * MINUTE,
   widget_click: MINUTE,
   journey_widget_click: MINUTE,
   episode_outbound: MINUTE,
+  invite_seen: 30 * MINUTE,
+  invite_tapped: MINUTE,
 };
 
 const bots = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|headless|lighthouse|monitor|curl|wget|python|axios|node-fetch/i;
@@ -48,6 +50,7 @@ export function dedupeKey(event: VisitEvent, headers: Headers, now: number): str
     event.t ?? "",
     event.j ?? "",
     event.m ?? "",
+    event.v ?? "",
     String(Math.floor(now / window[event.kind])),
   );
 }
@@ -60,6 +63,18 @@ export async function recordEvent(
   event: VisitEvent,
   { headers, viewer, now }: { headers: Headers; viewer: string | null; now: number },
 ): Promise<boolean> {
+  if (event.kind === "invite_seen" || event.kind === "invite_tapped") {
+    // Someone signed in isn't being invited to anything new.
+    if (viewer || !event.v) return false;
+    const { data, error } = await admin.rpc("record_invite_event", {
+      p_username: event.u,
+      p_kind: event.kind,
+      p_via: event.v,
+      p_journey_id: orNull(event.j),
+      p_dedupe_key: dedupeKey(event, headers, now),
+    });
+    return counted(data, error);
+  }
   const { data, error } = await admin.rpc("record_public_event", {
     p_username: event.u,
     p_kind: event.kind,
@@ -71,6 +86,10 @@ export async function recordEvent(
     p_dedupe_key: dedupeKey(event, headers, now),
     p_viewer: orNull(viewer),
   });
+  return counted(data, error);
+}
+
+function counted(data: boolean | null, error: unknown): boolean {
   if (error) {
     log("warn", "analytics.dropped", { code: errorName(error) });
     return false;

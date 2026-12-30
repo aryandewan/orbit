@@ -6,6 +6,7 @@ Orbit gives creators one public page made of blocks they arrange themselves, and
 
 - **Express.** A page at `/username` with nine kinds of block and twelve looks.
 - **Document.** Connect Instagram, and Orbit finds the series in your Reels, reads the episode numbers and keeps the journey up to date.
+- **Invite.** Every public page and journey ends with a quiet way to make your own, and Orbit knows which page brought whom.
 
 ## Where it stands
 
@@ -53,6 +54,7 @@ npm run dev:fake-meta         # http://localhost:3000, with a pretend Instagram
 | [Blocks](docs/widgets.md) | How widgets work and how to add one |
 | [Instagram](docs/instagram.md) | Unified Login, the callback, syncing, Meta App Review |
 | [Journeys](docs/journeys.md) | How series are found, scored and corrected |
+| [From visitor to creator](docs/growth.md) | The invitation on public pages, where new creators come from, and the queries to read it |
 | [Security](docs/security.md) | What protects what |
 | [Testing](docs/testing.md) | What is covered and how to run it |
 | [Deployment](docs/deployment.md) | Supabase, Vercel and the scheduler, step by step |

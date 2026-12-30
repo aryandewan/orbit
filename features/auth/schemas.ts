@@ -36,6 +36,8 @@ export const signUpSchema = z.object({
   username: usernameSchema,
   email: emailSchema,
   password: newPasswordSchema,
+  /** Where they came from. Read apart, so a broken link never stops anyone. */
+  source: z.unknown().optional(),
 });
 
 export const signInSchema = z.object({

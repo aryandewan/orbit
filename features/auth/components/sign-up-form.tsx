@@ -1,18 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Flow, FlowTitle, GhostPage, Phone } from "@/components/flow";
 import { FromAddress } from "@/components/from-address";
 import { Button } from "@/components/ui/button";
 import { ErrorNote, Field, Input } from "@/components/ui/field";
 import { appHost } from "@/config/site";
+import { sourceHere } from "@/features/growth/link";
 import { useServerAction } from "@/hooks/use-server-action";
 import { resendConfirmation, signUp } from "../actions";
 import { AddressField, useAddress } from "./address-field";
 import { GoogleButton } from "./google-button";
 
-export function SignUpForm({ google }: { google: boolean }) {
+export function SignUpForm({ google, heading }: { google: boolean; heading: ReactNode }) {
   const address = useAddress();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,7 +22,7 @@ export function SignUpForm({ google }: { google: boolean }) {
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    run({ username: address.value, email, password });
+    run({ username: address.value, email, password, source: sourceHere() });
   }
 
   return (
@@ -41,12 +42,12 @@ export function SignUpForm({ google }: { google: boolean }) {
       }
     >
       {sentTo ? (
-        <CheckEmail email={sentTo} onBack={() => setSentTo(null)} />
+        <CheckEmail email={sentTo} invited={Boolean(sourceHere())} onBack={() => setSentTo(null)} />
       ) : (
         <>
           {/* The name typed on the landing page, unless they've already started on another. */}
           <FromAddress name="u" onValue={(name) => address.value || address.setValue(name)} />
-          <FlowTitle>Claim your address</FlowTitle>
+          {heading}
           <form onSubmit={submit} className="grid grid-cols-1 gap-[18px]" noValidate>
             <AddressField
               address={address}
@@ -92,7 +93,7 @@ export function SignUpForm({ google }: { google: boolean }) {
               >
                 {pending ? "Creating your page…" : "Create my page"}
               </Button>
-              {google ? <GoogleButton /> : null}
+              {google ? <GoogleButton source={sourceHere} /> : null}
             </div>
           </form>
           <p className="text-small text-muted-foreground">
@@ -112,7 +113,8 @@ export function SignUpForm({ google }: { google: boolean }) {
   );
 }
 
-export function CheckEmail({ email, onBack }: { email: string; onBack: () => void }) {
+/** `invited` is someone from a public page. They're often in Instagram's own browser, and the email opens in another one. */
+export function CheckEmail({ email, invited = false, onBack }: { email: string; invited?: boolean; onBack: () => void }) {
   const [sent, setSent] = useState(false);
   const { run, pending, problem } = useServerAction(resendConfirmation, () => setSent(true));
   return (
@@ -120,8 +122,8 @@ export function CheckEmail({ email, onBack }: { email: string; onBack: () => voi
       <FlowTitle
         lead={
           <>
-            We sent a link to <span className="break-all text-foreground">{email}</span>. Open it in this
-            browser and you’re in. It works for one hour.
+            We sent a link to <span className="break-all text-foreground">{email}</span>.{" "}
+            {invited ? "Open it in any browser and carry on from there." : "Open it in this browser and you’re in."} It works for one hour.
           </>
         }
       >

@@ -5,7 +5,33 @@ export type Database = {
   
   "public": {
           Tables: {
-            "analytics_events": {
+            "acquisitions": {
+                  Row: {
+                    "created_at": string,"journey_id": string | null,"look": string | null,"profile_id": string,"referrer_id": string | null,"via": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"journey_id"?: string | null,"look"?: string | null,"profile_id": string,"referrer_id"?: string | null,"via": string
+                  }
+                  Update: {
+                    "created_at"?: string,"journey_id"?: string | null,"look"?: string | null,"profile_id"?: string,"referrer_id"?: string | null,"via"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "acquisitions_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "acquisitions_referrer_id_fkey"
+      columns: ["referrer_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"analytics_events": {
                   Row: {
                     "dedupe_key": string,"id": number,"journey_id": string | null,"kind": string,"media_id": string | null,"occurred_at": string,"profile_id": string,"referrer_host": string | null,"target": string | null,"widget_id": string | null
                   }
@@ -127,6 +153,32 @@ isOneToOne: true
       foreignKeyName: "instagram_pending_connections_profile_id_fkey"
       columns: ["profile_id"]
 isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"invite_events": {
+                  Row: {
+                    "dedupe_key": string,"id": number,"journey_id": string | null,"kind": string,"look": string | null,"occurred_at": string,"profile_id": string,"via": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "dedupe_key": string,"id"?: never,"journey_id"?: string | null,"kind": string,"look"?: string | null,"occurred_at"?: string,"profile_id": string,"via": string
+                  }
+                  Update: {
+                    "dedupe_key"?: string,"id"?: never,"journey_id"?: string | null,"kind"?: string,"look"?: string | null,"occurred_at"?: string,"profile_id"?: string,"via"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "invite_events_journey_id_fkey"
+      columns: ["journey_id"]
+isOneToOne: false
+      referencedRelation: "journeys"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "invite_events_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
       referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
@@ -492,16 +544,30 @@ isOneToOne: false
 "get_public_profile":
 { Args: { "p_username": string }; Returns: Json
                            },
+"growth_report":
+{ Args: { "p_by"?: string,"p_from": string,"p_to": string }; Returns: {
+              "connected": number,"name": string,"registered": number,"registered_pct": number,"seen": number,"set_up": number,"set_up_pct": number,"signed_up": number,"tapped": number,"tapped_pct": number,"went_live": number
+            }[]
+                           },
 "list_indexable_pages":
 { Args: { "p_limit": number }; Returns: {
               "slug": string,"updated_at": string,"username": string
             }[]
+                           },
+"my_source":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "prepare_sign_up":
 { Args: { "p_email": string,"p_username": string }; Returns: string
                            },
 "publish_profile":
 { Args: { "p_expected_revision": number }; Returns: string
+                           },
+"record_acquisition":
+{ Args: { "p_from": string,"p_journey": string,"p_profile_id": string,"p_via": string }; Returns: boolean
+                           },
+"record_invite_event":
+{ Args: { "p_dedupe_key": string,"p_journey_id": string,"p_kind": string,"p_username": string,"p_via": string }; Returns: boolean
                            },
 "record_public_event":
 { Args: { "p_dedupe_key": string,"p_journey_id": string,"p_kind": string,"p_media_id": string,"p_referrer_host": string,"p_target": string,"p_username": string,"p_viewer": string,"p_widget_id": string }; Returns: boolean

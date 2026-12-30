@@ -45,7 +45,16 @@ These are the steps for Supabase and Vercel. The live Supabase project has its s
    | Token verifications | 30 | 300 |
 
    Orbit has [its own limits](security.md#limits) for each visitor. Supabase can also be told each visitor's address ([IP forwarding](https://supabase.com/docs/guides/auth/rate-limits/ip-forwarding)). Orbit doesn't do that yet.
-8. **Google**, if you want it: set up the provider in Supabase, then set `AUTH_GOOGLE_ENABLED=true` and build again.
+8. **Google**, if you want it:
+   - In the [Google Auth Platform](https://console.cloud.google.com/auth/overview), set up the app with the audience "External". Under "Data Access", add `openid`, `userinfo.email` and `userinfo.profile`, and nothing else: these need no review by Google.
+   - Under "Clients", create a client of the type "Web application". The origin is Orbit's address. The redirect address is `https://<project ref>.supabase.co/auth/v1/callback`.
+   - Under "Audience", choose "Publish app".
+   - Paste the client id and secret in Supabase, under Authentication, Sign In / Providers, Google. They belong nowhere else, not in Vercel and not in this repository.
+   - Set `AUTH_GOOGLE_ENABLED=true` in Vercel and build again.
+
+   `supabase/config.jsonc` doesn't mention Google. Run `npx supabase config diff` before the next `config push` and make sure it wouldn't turn Google off.
+
+   Google's screen names the Supabase address instead of Orbit until Supabase has [a domain of its own](https://supabase.com/docs/guides/auth/social-login/auth-google).
 
 ## 2. Vercel
 

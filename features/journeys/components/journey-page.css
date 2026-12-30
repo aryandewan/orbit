@@ -2,8 +2,8 @@
  * A journey's own page. It wears the creator's look by borrowing its variables
  * from profiles/looks/looks.css, so a new look needs nothing here.
  */
-.lo.jy { min-height: 100svh; padding: 0; overflow: clip; font-size: 17px; line-height: 1.42; }
-.lo.jy:is(.lo-notebook, .lo-contactsheet) { font-size: 26px; line-height: 1.05; }
+.lo.jy { display: block; min-height: 100svh; padding: 0; overflow: clip; font-size: 17px; line-height: 1.42; }
+.lo.jy.lo-notebook { font-size: 26px; line-height: 1.05; }
 .lo.jy.lo-departures { font-size: 20px; }
 .lo.jy.lo-receipt { --bg: #fbfbf9; }
 .jy ol { margin: 0; padding: 0; list-style: none; }
@@ -21,7 +21,7 @@
 .lo-poster.jy .pb:not([aria-pressed="true"], .k) { background: #2b2b2b; }
 .lo-departures.jy { --jk: #ffd23f; --jki: #111; }
 .lo-desktop .pb { border: 2px solid #000; }
-.lo-notebook .pb, .lo-contactsheet .pb { font-size: 26px; border-radius: 10px; }
+.lo-notebook .pb { font-size: 26px; border-radius: 10px; }
 
 .jh { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 60px; padding: 44px 44px 52px; }
 .jh h1 { margin-left: -0.03em; font-family: var(--display); font-size: var(--jh1, 96px); font-weight: 500; line-height: 0.92; letter-spacing: -0.06em; text-wrap: balance; }
@@ -52,6 +52,8 @@
 .lo-letter .jg .cv { border-radius: 90px 90px 10px 10px; }
 .jm { display: flex; justify-content: center; padding: 52px 44px 0; }
 .jf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin: 60px 44px 0; padding: 16px 0 24px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); color: var(--mut); font-size: 0.94em; }
+/* The invitation above it brings its own space. */
+.jy:has(.iv) .jf { margin-top: 0; }
 .jf a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
 .jf a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .jf > div { display: flex; flex-wrap: wrap; gap: 0 24px; }
@@ -61,8 +63,9 @@
 .ov::backdrop { background: none; }
 .ob { display: grid; grid-template-columns: auto minmax(0, 400px); align-items: center; justify-content: center; gap: 52px; min-height: 100%; padding: 40px; pointer-events: none; }
 .ob > * { pointer-events: auto; }
-.ob .cv { height: min(76vh, 680px); aspect-ratio: 9 / 16; border-radius: min(var(--r), 24px); background: #222; }
-.lo-letter .ob .cv, .lo-stickers .ob .cv { border-radius: 24px; }
+.ob :is(.cv, .nx) { height: min(76vh, 680px); aspect-ratio: 9 / 16; border-radius: min(var(--r), 24px); background: #222; }
+.ob .nx { display: grid; place-items: center; padding: 16px; border: 1.5px solid rgb(255 255 255 / 0.34); background: #1c1c1c; color: #d6d6d6; font-size: 1.24em; text-align: center; }
+:is(.lo-letter, .lo-stickers) .ob :is(.cv, .nx) { border-radius: 24px; }
 .ob .cv-n { color: #ababab; font-size: 110px; }
 .oe { width: min(400px, 100%); height: min(82vh, 740px); border: 0; border-radius: 12px; background: #fff; }
 .ob:has(.oe) { grid-template-columns: minmax(0, 400px) minmax(0, 400px); }
@@ -73,11 +76,17 @@
 .ov .pb.k, .lo .ov .pb.k { background: #fff; color: #111; }
 .ov .pb:disabled { opacity: 0.4; cursor: default; }
 .oa, .ob nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.ob p + .oa { margin-top: 42px; }
 .ob nav { margin-top: 10px; }
+.ob .sd { margin-top: 32px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.22); color: #bdbdbd; font-size: 1em; }
+.ob .sd a { display: inline-block; padding: 10px 0; color: #fff; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
+.ob .sd a:hover { text-decoration-thickness: 2px; }
 
 @container page (max-width: 900px) {
   .jy .jg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .jh h1 { --jh1: 72px; }
+  /* The whole width, or a long word breaks to make room for the buttons. */
+  .jh h1 { --jh1: 72px; grid-column: 1 / -1; }
+  .jo { grid-row: auto; }
   .lo-loud .jh h1 { --jh1: 120px; }
 }
 @container page (max-width: 620px) {
@@ -99,7 +108,9 @@
   .jm .pb { width: 100%; }
   .jf { margin: 34px 18px 0; }
   .ob, .ob:has(.oe) { grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: center; padding: 16px; }
-  .ob .cv { height: min(50vh, 430px); margin-inline: auto; }
+  .ob :is(.cv, .nx) { height: min(50vh, 430px); margin-inline: auto; }
+  .ob p + .oa { margin-top: 18px; }
+  .ob .sd { margin-top: 20px; padding-top: 8px; }
   .oe { width: 100%; height: 62vh; }
   .ob h2 { margin-bottom: 6px; font-size: 38px; }
   .ob small { margin: 4px 0 14px; }

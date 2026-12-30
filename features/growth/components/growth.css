@@ -1,0 +1,188 @@
+/*
+ * Orbit's own two parts of a public page: the foot under it, and the empty
+ * place at the end of a journey. Both borrow the look's variables from
+ * profiles/looks/looks.css. A new look only adds something here when its quiet
+ * fill, its corner or its lettering should differ from the page's own.
+ */
+.lo :is(.of, .iv) {
+  --f: var(--card);
+  --fm: var(--mut);
+  --fr: 14px;
+  --ff: var(--display);
+  /* Some faces are drawn small, so each look says how much bigger to set them. */
+  --fz: 1;
+  --dot: #ff4d12;
+  --focus: var(--ink);
+}
+.lo-night :is(.of, .iv) { --f: #232323; --fr: 4px; }
+.lo-loud :is(.of, .iv) { --f: #4059f0; --fm: #e9ecff; --fr: 0px; --fz: 1.42; --dot: #ffd52e; }
+.lo-letter :is(.of, .iv) { --f: #c9d7c3; --fr: 99px; }
+.lo-poster :is(.of, .iv) { --f: #2b2b2b; --fr: 0px; --ff: var(--font); }
+.lo-index :is(.of, .iv) { --f: #dbdbd8; --fm: #5a5a5a; --fr: 0px; }
+.lo-receipt :is(.of, .iv) { --f: #fbfbf9; --fm: #3a3a38; --fr: 0px; --fz: 0.9; }
+.lo-receipt.jy .iv { --f: var(--card); }
+.lo-stickers :is(.of, .iv) { --fm: #5c1c38; --fr: 99px; --fz: 0.98; }
+.lo-contactsheet :is(.of, .iv) { --f: #c5c5c0; --fm: #44443f; --fr: 0px; --fz: 1.75; }
+.lo-departures :is(.of, .iv) { --f: #2a2c32; --fr: 6px; --fz: 1.34; }
+.lo-desktop :is(.of, .iv) { --fr: 0px; --fz: 1.06; }
+.lo-notebook :is(.of, .iv) { --f: #dfe9f8; --fm: #1d3bb8; --fr: 8px; --fz: 1.75; }
+
+/* The button. Quiet at the foot of a page, filled at the end of a journey. */
+.lo .gb {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--fr);
+  background: var(--f);
+  color: var(--ink);
+  font: 500 calc(17px * var(--fz)) / 1.15 var(--ff);
+  letter-spacing: inherit;
+  white-space: nowrap;
+  transition: background-color 160ms, color 160ms, transform 120ms;
+  -webkit-tap-highlight-color: transparent;
+}
+.gb > span { display: flex; grid-area: 1 / 1; align-items: center; gap: 0.45em; }
+.gb-b { visibility: hidden; }
+.gb-b svg { flex: none; width: 20px; height: 20px; }
+.gb-d { fill: var(--dot); transform-origin: 12px 12px; }
+.lo .gb:active { background: color-mix(in srgb, var(--ink) 82%, var(--bg)); color: var(--bg); transform: scale(0.98); }
+.lo .iv .gb { background: var(--ink); color: var(--bg); }
+.lo .iv .gb:active { background: color-mix(in srgb, var(--ink) 78%, var(--bg)); }
+@media (hover: hover) {
+  .lo .gb:hover:not(:active) { background: var(--ink); color: var(--bg); }
+  .lo .iv .gb:hover:not(:active) { background: color-mix(in srgb, var(--ink) 88%, var(--bg)); }
+}
+.lo .of .gb[aria-busy="true"] { background: var(--f); color: var(--ink); pointer-events: none; transform: none; }
+.lo .iv .gb[aria-busy="true"] { background: var(--ink); color: var(--bg); pointer-events: none; transform: none; }
+.gb[aria-busy="true"] .gb-a { visibility: hidden; }
+.gb[aria-busy="true"] .gb-b { visibility: visible; }
+.gb[aria-busy="true"] .gb-d { animation: gb-turn 900ms linear infinite; }
+@keyframes gb-turn { to { transform: rotate(360deg); } }
+.lo-loud .gb { font-weight: 400; letter-spacing: -0.005em; text-transform: uppercase; }
+.lo-receipt .gb { letter-spacing: -0.04em; }
+.lo-stickers .of .gb { box-shadow: 0 3px 5px rgb(60 0 30 / 0.2); }
+.lo-desktop .gb { border: 2px solid #000; box-shadow: 2px 2px 0 #000; }
+
+/* The foot of a creator's page */
+.of {
+  margin-top: auto;
+  background: var(--bg-foot, none);
+  color: var(--ink);
+  font: 400 17px/1.4 var(--font-sans), Helvetica, sans-serif;
+  letter-spacing: -0.012em;
+}
+.of-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 14px;
+  margin: 0 20px;
+  padding: 16px 0 28px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.of-by { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; width: 100%; color: var(--fm); font-size: 15px; }
+.lo :is(.by, .rp) { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; }
+.by svg { overflow: visible; margin-top: -3px; color: var(--ink); }
+.of .by svg circle:last-child { fill: var(--dot); }
+.lo :is(.by:hover span, .rp:hover) { text-decoration: underline; text-underline-offset: 0.22em; }
+.lo .of-l { max-width: min(17em, 100%); font: 400 calc(20px * var(--fz)) / 1.2 var(--ff); letter-spacing: -0.02em; text-wrap: balance; }
+/* A long address is cut short, so the foot is as tall for everyone. */
+.lo .of-me { display: flex; max-width: 100%; white-space: pre; }
+.of-me span { overflow: hidden; min-width: 0; text-overflow: ellipsis; }
+.lo-loud .of-l { letter-spacing: -0.005em; text-transform: uppercase; }
+.lo-receipt .of-l { letter-spacing: -0.04em; }
+.lo-night .of { padding-top: 14px; }
+.lo-loud .of-in { margin-inline: 16px; }
+.lo-receipt .of { margin-inline: -12px; margin-bottom: -14px; }
+.lo-desktop .of { --bg: #fff; --bg-foot: #fff; --fm: #000; border-top: 2px solid #000; }
+:is(.lo-desktop, .lo-stickers, .lo-receipt, .lo-notebook) .of-in { border-top: 0; }
+
+@container page (max-width: 659px) {
+  /* The visitor's line needs two lines in these faces. Everyone else's keeps the room. */
+  :is(.lo-receipt, .lo-stickers, .lo-contactsheet, .lo-notebook) .of-l { min-height: 2.4em; }
+}
+@container page (min-width: 660px) and (max-width: 999px) {
+  .of .of-in { gap: 16px; width: min(560px, 100% - 40px); margin: 0 auto; padding: 24px 0 48px; }
+  .lo-poster .of .of-in { width: min(624px, 100% - 40px); }
+  .of-by { font-size: 18px; }
+  .of .by svg { width: auto; height: 24px; }
+  .lo .of-l { font-size: calc(26px * var(--fz)); }
+  .lo .of .gb { min-height: 56px; padding: 0 24px; font-size: calc(20px * var(--fz)); }
+}
+@container page (min-width: 1000px) {
+  /* Lines up with the page above it, which stops growing at 1280 in most looks. */
+  .of .of-in { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; margin: 0 calc(var(--side, 48px) + max(0px, (100% - var(--widest, 1280px)) / 2)); padding: 18px 0 22px; }
+  :is(.lo-loud, .lo-index, .lo-contactsheet) .of { --side: 40px; }
+  .lo-notebook .of { --side: 72px; }
+  .lo-desktop .of { --side: 34px; }
+  :is(.lo-loud, .lo-poster, .lo-desktop) .of { --widest: 100%; }
+  .of-by { width: auto; }
+  .lo .of-l { justify-self: end; max-width: 100%; font-size: calc(18px * var(--fz)); }
+}
+/* The gap under the paper is already there. */
+.lo-receipt .of .of-in { padding-top: 0; }
+
+/* The end of a journey: a place where the reader's own first episode would be */
+.lo .iv {
+  --iz: 46px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 22px;
+  padding: 72px 44px 76px;
+}
+.iv-p { display: block; }
+.iv-p i { display: grid; place-items: center; aspect-ratio: 3 / 4; border: 1.5px solid color-mix(in srgb, var(--ink) 34%, transparent); border-radius: var(--rc); transition: background-color 220ms, border-color 220ms; }
+.iv-p i::after { content: ""; width: 16px; height: 16px; border-radius: 50%; background: var(--dot); transition: transform 260ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+.lo-letter .iv-p i { border-radius: 90px 90px 10px 10px; }
+.lo .iv-p b { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 1.06em; font-weight: 500; }
+.lo-letter .iv-p b { font-weight: 400; }
+.lo .iv-p small { color: var(--fm); font-size: 0.89em; font-weight: 400; }
+.iv-p p { color: var(--fm); }
+.iv-t { display: grid; grid-column: 2 / -1; align-self: end; justify-items: start; gap: 14px; padding: 0 0 54px 22px; }
+.lo .iv-t h2 { font: 500 var(--iz) / 1 var(--display); letter-spacing: -0.05em; text-wrap: balance; }
+.iv-t p { max-width: 25em; color: var(--fm); font-size: 1.18em; text-wrap: pretty; }
+.iv-t .gb { margin-top: 10px; }
+.lo.lo-loud .iv-t h2 { --iz: 76px; font-weight: 400; letter-spacing: -0.015em; text-transform: uppercase; }
+.lo.lo-letter .iv-t h2 { --iz: 42px; font-weight: 400; letter-spacing: -0.035em; }
+.lo.lo-receipt .iv-t h2 { --iz: 36px; font-weight: 700; }
+.lo.lo-stickers .iv-t h2 { --iz: 44px; font-weight: 400; letter-spacing: -0.03em; }
+.lo:is(.lo-contactsheet, .lo-notebook) .iv-t h2 { --iz: 80px; line-height: 0.85; letter-spacing: -0.01em; }
+.lo.lo-departures .iv-t h2 { --iz: 58px; font-weight: 600; letter-spacing: 0; }
+.lo.lo-desktop .iv-t h2 { --iz: 42px; letter-spacing: 0; }
+.iv:has(.gb:active, .iv-p:active) i { border-color: var(--ink); background: var(--f); }
+.iv:has(.gb:active, .iv-p:active) i::after { transform: scale(1.2); }
+@media (hover: hover) {
+  .iv:has(.gb:hover, .iv-p:hover) i { border-color: var(--ink); background: var(--f); }
+  .iv:not(:has(:active)):has(.gb:hover, .iv-p:hover) i::after { transform: scale(1.6); }
+}
+
+@container page (max-width: 900px) {
+  .lo .iv { --iz: 36px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .iv-t { padding-bottom: 50px; }
+}
+@container page (max-width: 620px) {
+  .lo .iv { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 60px 18px 44px; }
+  .iv-p { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 16px; }
+  .iv-p i { grid-row: 1 / 3; width: 104px; height: 138px; aspect-ratio: auto; }
+  .lo-letter .iv-p i { border-radius: 60px 60px 8px 8px; }
+  .lo .iv-p b { align-self: end; margin: 0; }
+  .iv-p p { align-self: start; }
+  .iv-t { grid-column: 1; gap: 10px; padding: 0; }
+  .iv-t p { font-size: 1.06em; }
+  .lo .iv .gb { width: 100%; min-height: 52px; margin-top: 12px; }
+  .lo .iv-t h2 { --iz: 32px; }
+  .lo.lo-loud .iv-t h2 { --iz: 48px; }
+  .lo.lo-letter .iv-t h2 { --iz: 32px; }
+  .lo:is(.lo-receipt, .lo-desktop) .iv-t h2 { --iz: 28px; }
+  .lo:is(.lo-contactsheet, .lo-notebook) .iv-t h2 { --iz: 60px; }
+  .lo.lo-departures .iv-t h2 { --iz: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lo .gb, .iv-p i, .iv-p i::after { transition: none; }
+  .lo .gb:active, .iv:has(.gb, .iv-p) i::after { transform: none !important; }
+  .gb[aria-busy="true"] .gb-d { animation: none; }
+}

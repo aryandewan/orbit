@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import type { EventKind, VisitEvent } from "../events";
+import type { VisitEvent } from "../events";
 import { track } from "../track";
 
-const kinds = new Set<string>(["widget_click", "journey_widget_click", "episode_open", "episode_outbound"]);
+const kinds = new Set<string>(["widget_click", "journey_widget_click", "episode_open", "episode_outbound", "invite_tapped"]);
 
 /**
  * Counts one view, then listens for taps on anything marked with data-ev.
@@ -20,11 +20,13 @@ export function Tracker({ username, journeyId }: { username: string; journeyId?:
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
+      // A right click only opens a menu.
+      if (event.button === 2) return;
       const source = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-ev]") : null;
       const kind = source?.dataset.ev;
       if (!source || !kind || !kinds.has(kind)) return;
-      const { w, t, j, m } = source.dataset;
-      track({ u: username, kind: kind as EventKind, w, t, j, m });
+      const { w, t, j, m, v } = source.dataset;
+      track({ u: username, kind, w, t, j, m, v } as VisitEvent);
     };
     // Middle clicks open links too, and arrive as "auxclick".
     document.addEventListener("click", onClick, { capture: true });

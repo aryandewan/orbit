@@ -10,6 +10,8 @@ export type Episode = {
   coverUrl: string | null;
   permalink: string;
   publishedAt: string;
+  /** The caption says so itself: "Day 30 of 30". */
+  ends?: boolean;
 };
 
 export type JourneyShowcase = { id: string; title: string; slug: string; episodes: Episode[] };

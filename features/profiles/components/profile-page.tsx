@@ -16,6 +16,7 @@ type Props = {
   address: string;
   content: PageContent;
   journeys: Readonly<Record<string, JourneyShowcase>>;
+  /** Orbit's own foot. It comes after everything the creator added. */
   footer?: ReactNode;
   /** Set in the editor: links do nothing and blocks can be picked. */
   preview?: { selected?: string; heading?: "p"; /** Drawn, but not open to visitors yet. */ faded?: ReadonlySet<string> };
@@ -139,14 +140,14 @@ export function ProfilePage({ username, address, content, journeys, footer, prev
         </header>
         {lead.length > 0 ? <div className="lo-side">{lead.map(renderBlock)}</div> : null}
         {rest.length > 0 ? <div className="lo-main">{rest.map(renderBlock)}</div> : null}
-        <footer className="lo-ft">
+        <div className="lo-ft">
           <p className="lo-code" aria-hidden>
             *{username.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 14)}*
           </p>
-          <p className="lo-adr">{address}</p>
-          {footer}
-        </footer>
+          <p>{address}</p>
+        </div>
       </div>
+      {footer}
     </div>
   );
 }

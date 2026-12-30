@@ -1,3 +1,4 @@
+import { findMarkers } from "./detection/text";
 import { captionLine, episodeName, withoutHeading } from "./episode-title";
 import { orderEpisodes } from "./ordering";
 import type { Episode, JourneyShowcase } from "@/features/widgets/journey-preview";
@@ -14,6 +15,9 @@ export type RawEpisode = {
   publishedAt: string;
 };
 
+const isLast = ({ caption, number }: RawEpisode) =>
+  number !== null && findMarkers(caption ?? "").some((marker) => marker.number === number && marker.total === number);
+
 export function toEpisodes(rows: readonly RawEpisode[], title = ""): Episode[] {
   return orderEpisodes(rows).map((row) => ({
     id: row.id,
@@ -23,6 +27,7 @@ export function toEpisodes(rows: readonly RawEpisode[], title = ""): Episode[] {
     coverUrl: row.coverUrl,
     permalink: row.permalink,
     publishedAt: row.publishedAt,
+    ...(isLast(row) ? { ends: true } : {}),
   }));
 }
 

@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { expect, type Browser, type BrowserContext, type Page } from "@playwright/test";
@@ -24,7 +24,9 @@ export async function forgetRateLimits() {
 
 export async function removeUser(username: string) {
   const { data } = await admin.from("profiles").select("id").eq("username", username).maybeSingle();
-  if (data) await admin.auth.admin.deleteUser(data.id);
+  if (!data) return;
+  const { error } = await admin.auth.admin.deleteUser(data.id);
+  if (error) throw error;
 }
 
 export async function emailedLink(email: string, type: "email" | "recovery" = "email"): Promise<string> {
@@ -70,6 +72,36 @@ export async function withCovers(context: BrowserContext) {
 export async function visitor(browser: Browser): Promise<Page> {
   const userAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36";
   return (await withCovers(await browser.newContext({ userAgent }))).newPage();
+}
+
+/** A creator who is already there: a live page with one public journey of three episodes. */
+export async function creatorWithJourney(username: string): Promise<{ id: string; journeyId: string }> {
+  const must = <T extends { error: unknown }>(result: T) => {
+    if (result.error) throw result.error;
+    return result;
+  };
+  const created = must(await admin.auth.admin.createUser({ email: `${username}@example.com`, password, email_confirm: true, user_metadata: { username } }));
+  const profile_id = (created.data.user as { id: string }).id;
+  const [account, journeyId] = [randomUUID(), randomUUID()];
+  must(await admin.from("connected_accounts").insert({ id: account, profile_id, provider_account_id: `8${Date.now()}${randomBytes(2).readUInt16BE()}`, username: "kavya.makes" }));
+  must(await admin.from("journeys").insert({
+    id: journeyId, profile_id, connected_account_id: account, title: "Sixty mornings", slug: "sixty-mornings", series_key: "sixty", visibility: "public",
+    signature: { version: 1, key: "sixty", words: ["sixty"], label: "Day", total: null, tags: [] },
+  }));
+  const reels = [1, 2, 3].map((day) => ({
+    id: randomUUID(), profile_id, connected_account_id: account, provider_media_id: `${account}-${day}`, media_type: "VIDEO", media_product_type: "REELS",
+    caption: `Day ${day} of Sixty mornings. Around the lake.`, permalink: `https://www.instagram.com/reel/x${day}/`, published_at: new Date(Date.UTC(2026, 11, day)).toISOString(),
+  }));
+  must(await admin.from("media_items").insert(reels));
+  must(await admin.from("journey_media").insert(
+    reels.map(({ id }, i) => ({ journey_id: journeyId, media_id: id, profile_id, status: "included", decided_by: "engine", episode_label: "Day", episode_number: i + 1 })),
+  ));
+  must(await admin.from("published_profiles").insert({
+    profile_id, draft_revision: 1,
+    document: { version: 1, displayName: "Kavya Menon", bio: "", avatarPath: null, appearance: { look: "plain", picture: null }, widgets: [] },
+  }));
+  must(await admin.from("profiles").update({ onboarding_step: "done", onboarding_completed_at: new Date().toISOString() }).eq("id", profile_id));
+  return { id: profile_id, journeyId };
 }
 
 type Reel = { id: string; caption: string; daysAgo: number };

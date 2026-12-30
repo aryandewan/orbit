@@ -2,8 +2,8 @@
 
 | Suite | Command | Needs | Covers |
 | --- | --- | --- | --- |
-| Unit | `npm run test:unit` | Nothing | The detection engine, episode numbers, ordering, blocks, links, encryption, Meta's signatures and errors |
-| Integration | `npm run test:integration` | `npm run db:start` | Access rules, sign-up, sessions, connecting, syncing, journeys, deletion, against the real local database and auth server |
+| Unit | `npm run test:unit` | Nothing | The detection engine, episode numbers, ordering, blocks, links, encryption, Meta's signatures and errors, the invitation's words and links |
+| Integration | `npm run test:integration` | `npm run db:start` | Access rules, sign-up, sessions, connecting, syncing, journeys, deletion, where new creators come from, against the real local database and auth server |
 | End to end | `npm run test:e2e` | The database, and Google Chrome | Whole journeys in a browser on a production build |
 
 The suites refuse to run against anything but a local Supabase. They never call the real Meta.
@@ -25,7 +25,10 @@ The specs:
 - `profile-only`: someone without Instagram claims an address, confirms the email, makes a page, publishes a change and takes the page down.
 - `creator`: a creator connects, confirms a journey, a visitor reads it, a new Reel joins by itself, the journey goes private, and the visits show up in analytics.
 - `email-links`: confirmation and reset links, in the right browser and in the wrong one.
+- `growth`: a reader inside Instagram's browser signs up and carries on in another one; a visitor starts from a page; signed-in people are sent to their own things; the way back from Google; broken links and a broken counter.
 - `slow-connection`: text typed before the scripts arrive is kept.
+
+The Google test stops at Google's door. It checks what Orbit asks Google for, then makes an account through Supabase's email link, which returns to the same callback with the same kind of code. It doesn't prove Google's own settings.
 
 ## The pretend Meta
 

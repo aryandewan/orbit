@@ -5,6 +5,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isGoogleEnabled } from "@/config/env";
 import { appUrl } from "@/config/site";
+import { countableSource, rememberSource } from "@/features/growth/attribution";
+import { withSource } from "@/features/growth/link";
 import { errorName, log } from "@/lib/log";
 import { fail, ok, SOMETHING_BROKE, type ActionResult } from "@/lib/result";
 import { safeNextPath } from "@/lib/security/redirects";
@@ -37,6 +39,7 @@ export async function signUp(input: unknown): Promise<ActionResult> {
     return fail("username", `That address is taken. Try ${username.slice(0, 18)}-makes.`, "username");
   }
 
+  const source = await countableSource(parsed.data.source);
   const supabase = await createSessionClient();
   const attempt = randomUUID();
   const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { username, attempt } } });
@@ -51,6 +54,7 @@ export async function signUp(input: unknown): Promise<ActionResult> {
   // their account. The link then asks for a password instead of signing in.
   const ours = data.user?.user_metadata.attempt === attempt;
   await rememberAsked({ signUp: ours && data.user ? data.user.id : randomUUID() });
+  if (ours && data.user) await rememberSource(data.user.id, source);
   // Supabase answers the same way when the email already has an account, and
   // so does Orbit: this screen must not reveal who is signed up.
   return ok();
@@ -87,10 +91,14 @@ export async function signIn(input: unknown): Promise<ActionResult> {
   redirect(safeNextPath(next));
 }
 
-export async function signInWithGoogle(next?: string): Promise<ActionResult> {
+/**
+ * Google sends people back to the callback address, so where they came from
+ * rides along in it. Nothing has to be kept on their device for that.
+ */
+export async function signInWithGoogle(next?: string, source?: unknown): Promise<ActionResult> {
   if (!isGoogleEnabled()) return fail("unavailable", "Google sign-in isn't set up yet.");
   const supabase = await createSessionClient();
-  const callback = new URL(appUrl("/auth/callback"));
+  const callback = new URL(appUrl(withSource("/auth/callback", await countableSource(source))));
   callback.searchParams.set("next", safeNextPath(next));
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",

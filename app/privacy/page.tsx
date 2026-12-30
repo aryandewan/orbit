@@ -8,12 +8,17 @@ export const metadata: Metadata = { title: "Privacy", description: "What Orbit k
 // Every line here describes something the code does. Change them together.
 export default function PrivacyPage() {
   return (
-    <DocumentPage title="Privacy" lead="What Orbit keeps, why it needs it, and how you get rid of it. Last changed on 30 December 2026.">
+    <DocumentPage title="Privacy" lead="What Orbit keeps, why it needs it, and how you get rid of it. Last changed on 31 December 2026.">
       <h2>When you have a page</h2>
       <ul>
         <li>Your email, and a scrambled form of your password that can’t be turned back.</li>
+        <li>If you sign in with Google: your email, name and the link to your photo, as Google sends them. Your name is filled in on your draft page, where you can change it. Orbit can’t see anything else in your Google account.</li>
         <li>Your address, and what you put on your page: name, photo, words, links and pictures.</li>
         <li>Your settings.</li>
+        <li>
+          If you signed up through a link on someone’s page: whose page or journey it was. It’s kept with your account, not in your browser, so Orbit can learn how people find
+          it. That creator is never told.
+        </li>
       </ul>
       <p>Drafts are only yours. What you put live is open to anyone with the address, and to search engines unless you turn that off.</p>
 
@@ -37,6 +42,10 @@ export default function PrivacyPage() {
         Creators see totals, never people.
       </p>
       <p>
+        Pages end with an invitation from Orbit to make your own. Orbit counts how often it’s seen and tapped, in the same way and without knowing who you are. The link to
+        sign up carries the name of the page you were on, and nothing about you.
+      </p>
+      <p>
         Covers load from Instagram and video covers from YouTube, so those companies can see that your browser asked for them. A video only starts, and only then brings its
         own rules and cookies, when you press play.
       </p>
@@ -54,7 +63,8 @@ export default function PrivacyPage() {
       <ul>
         <li>Your account and page: until you delete them.</li>
         <li>What came from Instagram: until you disconnect and choose to delete it, or delete your account. A Reel you delete on Instagram leaves your page at Orbit’s next full check and is deleted about a week later.</li>
-        <li>Visit counts: 400 days.</li>
+        <li>Visit counts, and how often the invitation was seen or tapped: 400 days.</li>
+        <li>Where you came from when you signed up: until you delete your account.</li>
         <li>The log of checks on your Instagram: 30 days.</li>
         <li>Backups can hold deleted data a little longer, until they’re replaced.</li>
       </ul>

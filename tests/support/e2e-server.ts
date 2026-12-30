@@ -15,6 +15,8 @@ Object.assign(process.env, parseEnv(readFileSync(here("./fake-meta.env"), "utf8"
   META_FAKE_ORIGIN: `http://localhost:${metaPort}`,
   META_REDIRECT_URI: `http://localhost:${port}/api/integrations/instagram/callback`,
   NEXT_PUBLIC_APP_URL: `http://localhost:${port}`,
+  // The button has to be there to test what it sends. Nothing reaches Google.
+  AUTH_GOOGLE_ENABLED: "true",
 });
 
 const next = here("../../node_modules/next/dist/bin/next");

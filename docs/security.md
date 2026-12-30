@@ -73,6 +73,10 @@ Counted in the database, by a keyed hash of the address or account. If the count
 
 No tracking cookie, no stored network address. A visit is counted once in 30 minutes by a keyed hash that includes the time, so visits on different days can't be linked. Creators see totals.
 
+The invitation on public pages works the same way. Its link holds the names from the address the visitor was on and nothing about them, nothing is kept on their device, and no creator can see who joined through their page. The database looks every name up again before it writes anything: see [what it checks](growth.md#what-the-database-checks).
+
+`/api/viewer` tells a public page who is signed in. It answers only about the person asking, is never cached, and can't be read by another site.
+
 ## Deleting
 
 - **Account:** pictures first, then the user. Every row that belongs to it goes with it.

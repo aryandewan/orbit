@@ -11,7 +11,7 @@ const tables = [
   "profiles", "profile_settings", "profile_drafts", "widgets", "published_profiles", "connected_accounts",
   "instagram_credentials", "instagram_pending_connections", "media_items", "sync_jobs", "journeys", "journey_media",
   "journey_candidates", "journey_candidate_media", "analytics_events", "rate_limits", "content_reports",
-  "data_deletion_requests", "reserved_usernames",
+  "data_deletion_requests", "reserved_usernames", "invite_events", "acquisitions",
 ] as const;
 
 beforeAll(async () => {
@@ -74,8 +74,11 @@ describe("tables", () => {
         client.rpc("find_accounts_for_meta_user", { p_meta_id: account.provider }),
         client.rpc("disconnect_instagram_account", { p_account_id: account.accountId, p_profile_id: owner.id, p_delete_content: true }),
         client.rpc("consume_rate_limit", { p_key: "x", p_limit: 1, p_window_seconds: 1 }),
+        client.rpc("record_acquisition", { p_profile_id: owner.id, p_from: stranger.username, p_via: "page", p_journey: "road" }),
+        client.rpc("record_invite_event", { p_username: owner.username, p_kind: "invite_seen", p_via: "page", p_journey_id: journeyId, p_dedupe_key: "x" }),
+        client.rpc("growth_report", { p_from: "2026-01-01", p_to: "2026-12-31" }),
       ]);
-      expect(calls.map((c) => c.error?.code)).toEqual(Array(4).fill("42501"));
+      expect(calls.map((c) => c.error?.code)).toEqual(Array(7).fill("42501"));
     }
   });
 });

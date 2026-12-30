@@ -1,6 +1,6 @@
 # Database
 
-Postgres on Supabase. The schema is written by hand in `supabase/migrations`, in five files that are applied in order. `types/database.ts` is generated from it.
+Postgres on Supabase. The schema is written by hand in `supabase/migrations`, in files that are applied in order. `types/database.ts` is generated from it.
 
 ## Tables
 
@@ -22,6 +22,8 @@ Every table has row level security turned on. **Owner** means the creator can re
 | `instagram_credentials` | Encrypted tokens | Server |
 | `instagram_pending_connections` | A login that still needs a choice of account. 15 minutes | Server |
 | `analytics_events` | Visits and clicks | Server |
+| `invite_events` | How often Orbit's own invitation was seen and tapped | Server |
+| `acquisitions` | Which page or journey a new creator came from. One row for each person | Server |
 | `content_reports` | Reports about pages | Server |
 | `data_deletion_requests` | A code and a state, nothing about the person | Server |
 | `rate_limits`, `reserved_usernames` | What the names say | Server |
@@ -43,8 +45,8 @@ Creators can't insert, update or delete anything directly. Every change goes thr
 | Who may call | Functions |
 | --- | --- |
 | Anyone | `get_public_profile`, `get_public_journey` |
-| Signed-in creators, for their own things | `claim_username`, `set_onboarding_step`, `save_profile_draft`, `publish_profile`, `set_profile_live`, `update_profile_settings`, `update_sync_preferences`, `confirm_journey_candidate`, `set_candidate_dismissed`, `update_journey`, `delete_journey`, `decide_journey_media`, `correct_episode_number`, `set_media_hidden`, `get_analytics` |
-| The server | `username_status`, `prepare_sign_up`, `connect_instagram_account`, `disconnect_instagram_account`, `enqueue_sync_job`, `enqueue_due_syncs`, `claim_sync_job`, `upsert_media_batch`, `finish_full_pass`, `apply_detection`, `record_public_event`, `list_indexable_pages`, `consume_rate_limit`, `find_accounts_for_meta_user`, `forget_pending_for_meta_user`, `run_maintenance` |
+| Signed-in creators, for their own things | `claim_username`, `set_onboarding_step`, `save_profile_draft`, `publish_profile`, `set_profile_live`, `update_profile_settings`, `update_sync_preferences`, `confirm_journey_candidate`, `set_candidate_dismissed`, `update_journey`, `delete_journey`, `decide_journey_media`, `correct_episode_number`, `set_media_hidden`, `get_analytics`, `my_source` |
+| The server | `username_status`, `prepare_sign_up`, `connect_instagram_account`, `disconnect_instagram_account`, `enqueue_sync_job`, `enqueue_due_syncs`, `claim_sync_job`, `upsert_media_batch`, `finish_full_pass`, `apply_detection`, `record_public_event`, `list_indexable_pages`, `consume_rate_limit`, `find_accounts_for_meta_user`, `forget_pending_for_meta_user`, `record_invite_event`, `record_acquisition`, `growth_report`, `run_maintenance` |
 
 All of them are `security definer` with an empty `search_path`, and none are open to the public role by default. The creators' functions also check that the session still exists, so signing out elsewhere stops changes at once.
 
@@ -56,7 +58,8 @@ All of them are `security definer` with an empty `search_path`, and none are ope
 | Instagram token | Until disconnecting, or until Meta refuses it |
 | Reels | Until "disconnect and delete", account deletion, or Meta's deletion request |
 | A Reel deleted on Instagram | Hidden at the next full check, deleted 7 days later |
-| Visits | 400 days |
+| Visits, and invitations seen and tapped | 400 days |
+| Where a creator came from | As long as their account |
 | Finished sync jobs | 30 days |
 | Codes for Meta deletion requests | 1 year |
 | Rate limit counters | 2 days |

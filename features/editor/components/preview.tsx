@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Phone } from "@/components/flow";
 import type { OwnJourney } from "@/features/journeys/queries";
+import { OrbitFoot } from "@/features/growth/components/orbit-foot";
 import { Scaled } from "@/features/profiles/components/page-preview";
 import { ProfilePage } from "@/features/profiles/components/profile-page";
 import { isReady } from "@/features/widgets/registry";
@@ -36,7 +37,18 @@ export function Preview({ device, username, address, journeys }: { device: Devic
     content.widgets.flatMap((widget) => (widget.type === "journey" && journeys[widget.journeyId]?.visibility !== "public" ? [widget.id] : [])),
   );
   const page = (
-    <ProfilePage username={username} address={address} content={content} journeys={journeys} preview={{ selected, faded, heading: "p" }} />
+    <ProfilePage
+      username={username}
+      address={address}
+      content={content}
+      journeys={journeys}
+      preview={{ selected, faded, heading: "p" }}
+      footer={
+        <div inert className="contents">
+          <OrbitFoot username={username} />
+        </div>
+      }
+    />
   );
   return (
     // Tapping the preview is a shortcut. The list beside it does the same with a keyboard.

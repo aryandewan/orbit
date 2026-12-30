@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
-import { MadeWith } from "@/components/site/made-with";
 import { appHost } from "@/config/site";
 import { Tracker } from "@/features/analytics/components/tracker";
 import { usernameSchema } from "@/features/auth/schemas";
+import { OrbitFoot } from "@/features/growth/components/orbit-foot";
+import { Visiting } from "@/features/growth/components/visiting";
 import { ProfilePage } from "@/features/profiles/components/profile-page";
 import { getPublicProfile } from "@/features/profiles/queries";
 
@@ -44,13 +45,15 @@ export default async function PublicProfilePage({ params }: Props) {
   const { username, content, journeys } = await load(params);
   return (
     <main>
-      <ProfilePage
-        username={username}
-        address={`${appHost()}/${username}`}
-        content={content}
-        journeys={journeys}
-        footer={<MadeWith path={`/${username}`} />}
-      />
+      <Visiting>
+        <ProfilePage
+          username={username}
+          address={`${appHost()}/${username}`}
+          content={content}
+          journeys={journeys}
+          footer={<OrbitFoot username={username} />}
+        />
+      </Visiting>
       <Tracker username={username} />
     </main>
   );

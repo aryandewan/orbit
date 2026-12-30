@@ -6,6 +6,9 @@ import { sessionCookieOptions } from "@/lib/supabase/cookies";
  * Keeps the session cookie fresh and sends signed-out people to the login
  * page. This is a convenience, not the security boundary: every page, action
  * and query checks the user again (features/auth/session.ts, and RLS).
+ *
+ * It also meets the invitations on public pages (`/signup?from=…`): someone
+ * who is signed in goes on to their own setup, or to Home when that's done.
  */
 export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -26,17 +29,23 @@ export async function proxy(request: NextRequest) {
     },
   });
 
+  const go = (to: URL) => {
+    const redirect = NextResponse.redirect(to);
+    for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
+    return redirect;
+  };
   const { data } = await supabase.auth.getClaims();
+  const { pathname, search } = request.nextUrl;
+  if (pathname === "/signup") {
+    return data?.claims && request.method === "GET" ? go(new URL("/onboarding", request.url)) : response;
+  }
   if (data?.claims) return response;
 
-  const { pathname, search } = request.nextUrl;
   const login = new URL("/login", request.url);
   login.searchParams.set("next", `${pathname}${search}`);
-  const redirect = NextResponse.redirect(login);
-  for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
-  return redirect;
+  return go(login);
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/onboarding/:path*"],
+  matcher: ["/dashboard/:path*", "/onboarding/:path*", { source: "/signup", has: [{ type: "query", key: "from" }] }],
 };

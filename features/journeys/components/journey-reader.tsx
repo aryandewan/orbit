@@ -1,21 +1,28 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { track } from "@/features/analytics/track";
+import { EpisodeInvite } from "@/features/growth/components/journey-invite";
+import { useVisit } from "@/features/growth/components/visiting";
 import type { Episode } from "@/features/widgets/journey-preview";
 import { Cover } from "@/features/widgets/renderers/cover";
 import { videoEmbed } from "@/features/widgets/video";
+import { upcomingName } from "../episode-title";
 
 const PAGE = 12;
+/** Stands in the address for what comes after the last episode. */
+const END = "end";
 const short = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const long = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const nameOf = (episode: Episode) => episode.name ?? (episode.line || "Untitled Reel");
 
-type Props = { username: string; journeyId: string; episodes: Episode[]; meta: string; title: string };
+type Journey = { username: string; displayName: string; instagramUsername: string; journeyId: string; slug: string; episodes: Episode[] };
+type Props = Journey & { meta: string; title: string };
 
 /** Episodes in order, and one opened on top. The address keeps the open one. */
-export function JourneyReader({ username, journeyId, episodes, meta, title }: Props) {
+export function JourneyReader({ meta, title, ...journey }: Props) {
+  const { username, journeyId, episodes } = journey;
   const asked = useSearchParams().get("e");
   const [latestFirst, setLatestFirst] = useState(false);
   const [shown, setShown] = useState(PAGE);
@@ -24,7 +31,7 @@ export function JourneyReader({ username, journeyId, episodes, meta, title }: Pr
   const list = latestFirst ? [...episodes].reverse() : episodes;
 
   // Someone arriving on a shared episode never clicked it here, so count it.
-  const arrived = useRef(asked);
+  const arrived = useRef(position === -1 ? null : asked);
   useEffect(() => {
     if (arrived.current) track({ u: username, kind: "episode_open", j: journeyId, m: arrived.current });
     arrived.current = null;
@@ -87,10 +94,8 @@ export function JourneyReader({ username, journeyId, episodes, meta, title }: Pr
         </div>
       ) : null}
       <EpisodeDialog
-        episode={position === -1 ? null : episodes[position]}
-        previous={episodes[position - 1] ?? null}
-        next={position === -1 ? null : (episodes[position + 1] ?? null)}
-        journeyId={journeyId}
+        journey={journey}
+        position={position === -1 && asked === END ? episodes.length : position}
         onShow={(id) => show(id, true)}
         onClose={() => show(null)}
       />
@@ -99,24 +104,31 @@ export function JourneyReader({ username, journeyId, episodes, meta, title }: Pr
 }
 
 function EpisodeDialog({
-  episode,
-  previous,
-  next,
-  journeyId,
+  journey,
+  position,
   onShow,
   onClose,
 }: {
-  episode: Episode | null;
-  previous: Episode | null;
-  next: Episode | null;
-  journeyId: string;
+  journey: Journey;
+  /** Which episode is open. -1 for none, and one past the last for the end. */
+  position: number;
   onShow: (id: string) => void;
   onClose: () => void;
 }) {
+  const { episodes, journeyId } = journey;
+  const episode = episodes[position] ?? null;
+  const previous = episodes[position - 1] ?? null;
+  const next = episodes[position + 1] ?? null;
+  const last = position === episodes.length - 1;
   // The browser's own dialog brings the focus trap, Escape and focus return.
   const dialog = useRef<HTMLDialogElement>(null);
   const [playing, setPlaying] = useState<string | null>(null);
-  const open = episode !== null;
+  const open = position !== -1;
+  const { ask } = useVisit();
+  useEffect(() => {
+    // The page after this one depends on who's here.
+    if (last) ask();
+  }, [last, ask]);
   useEffect(() => {
     const element = dialog.current;
     if (!element) return;
@@ -125,12 +137,12 @@ function EpisodeDialog({
   }, [open]);
 
   const embed = episode ? videoEmbed(episode.permalink) : null;
-  const step = (label: string, target: Episode | null) => (
+  const step = (label: string, target: Episode | null, otherwise?: string) => (
     <button
       type="button"
       className="pb"
-      disabled={!target}
-      onClick={() => target && onShow(target.id)}
+      disabled={!target && !otherwise}
+      onClick={() => onShow(target?.id ?? otherwise ?? "")}
       data-ev={target ? "episode_open" : undefined}
       data-j={journeyId}
       data-m={target?.id}
@@ -152,7 +164,7 @@ function EpisodeDialog({
       }}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft" && previous) onShow(previous.id);
-        if (event.key === "ArrowRight" && next) onShow(next.id);
+        if (event.key === "ArrowRight" && (next || last)) onShow(next?.id ?? END);
       }}
     >
       {episode ? (
@@ -194,14 +206,50 @@ function EpisodeDialog({
             </div>
             <nav aria-label="Episodes">
               {step("Previous", previous)}
-              {step("Next", next)}
+              {step("Next", next, END)}
               <button type="button" className="pb" onClick={() => dialog.current?.close()}>
                 Close
               </button>
             </nav>
           </div>
         </div>
+      ) : open ? (
+        <TheEnd journey={journey}>
+          {step("Previous", previous)}
+          <button type="button" className="pb" onClick={() => dialog.current?.close()}>
+            Close
+          </button>
+        </TheEnd>
       ) : null}
     </dialog>
+  );
+}
+
+/** After the last episode: what comes next, and where it turns up first. */
+function TheEnd({ journey, children }: { journey: Journey; children: ReactNode }) {
+  const { username, displayName, instagramUsername, journeyId, slug, episodes } = journey;
+  const complete = episodes.at(-1)?.ends ? episodes.at(-1)?.name : null;
+  const upcoming = upcomingName(episodes);
+  return (
+    <div className="ob">
+      <div className="nx">
+        <span>{complete ? "The end" : (upcoming ?? "The next one")}</span>
+      </div>
+      <div>
+        <h2 id="episode-name">{complete ? "That’s the last one" : "That’s the latest"}</h2>
+        <p>
+          {complete
+            ? `${displayName} made it to ${complete.toLowerCase()}.`
+            : `${displayName} posts ${upcoming ? upcoming.toLowerCase() : "the next one"} on Instagram first, and it turns up here after that.`}
+        </p>
+        <div className="oa">
+          <a className="pb k" href={`https://www.instagram.com/${encodeURIComponent(instagramUsername)}/`} rel="nofollow ugc noopener">
+            See @{instagramUsername}
+          </a>
+        </div>
+        <nav aria-label="Episodes">{children}</nav>
+        <EpisodeInvite username={username} slug={slug} journeyId={journeyId} />
+      </div>
+    </div>
   );
 }

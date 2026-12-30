@@ -4,6 +4,22 @@ export function episodeName(label: string | null, number: number | null): string
   return `${label ?? "Episode"} ${number}`;
 }
 
+type Named = { name: string | null; number: number | null; ends?: boolean };
+const newestNumbered = (episodes: readonly Named[]) => episodes.findLast((episode) => episode.name !== null && episode.number !== null);
+
+/** What a journey counts, in its own word: "day", "week". "episode" when it doesn't count anything. */
+export function journeyUnit(episodes: readonly Named[]): string {
+  const word = newestNumbered(episodes)?.name?.match(/^(\p{L}+) \d+$/u)?.[1];
+  return word?.toLowerCase() ?? "episode";
+}
+
+/** What comes after the last episode: "Day 25". Null when nothing is counted, or when the count is complete. */
+export function upcomingName(episodes: readonly Named[]): string | null {
+  const last = newestNumbered(episodes);
+  if (!last?.name || last.number === null || last.ends) return null;
+  return last.name.replace(/\d+$/, String(last.number + 1));
+}
+
 /** A short line for an episode, from its own caption. */
 export function captionLine(caption: string | null, max = 90): string {
   const line = (caption ?? "")

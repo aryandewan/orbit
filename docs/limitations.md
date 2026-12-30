@@ -7,11 +7,10 @@ These work against local or pretend services only.
 | What | Why | What to do |
 | --- | --- | --- |
 | Reconnecting and disconnecting Instagram | Only the first connection and import were done with the real Meta | Disconnect in settings, then connect again |
-| Edited, deleted and new Reels | The real account has only been read once so far | Post a Reel in a series and see it arrive |
+| Edited and deleted Reels | New Reels came in by themselves. Nothing was edited or deleted yet | Change a caption and see it arrive |
 | Meta's deauthorize request | Meta doesn't document its format for Unified Login | Remove Orbit in Meta's settings and look for `meta.deauthorized` in the log |
 | Which id Meta sends when someone asks for deletion | Orbit compares it with all three ids it knows. If it's a fourth one, Orbit answers "nothing found" and deletes nothing | Do one real deletion request before launch |
-| Google sign-in | Not set up in Supabase | Try it after setting it up |
-| The scheduler | Its SQL was tried on the local database and rolled back. Until it's set up, new Reels arrive once a day | [Set it up](deployment.md#3-the-scheduler) |
+| Google sign-in | Set up, and Google accepts the link. Nobody has signed in with it on the live site yet | Sign up once with a Google account |
 | Browsers other than Chrome, and screen readers with a person | Only automatic accessibility checks and Chrome were used | Try Safari on an iPhone first: most visitors come from Instagram |
 
 ## Before a public launch
@@ -55,6 +54,12 @@ These work against local or pretend services only.
 - Days are in UTC. Numbers are kept for 400 days.
 - Someone who comes back within 30 minutes counts once. Robots aren't counted as far as they can be recognised.
 - These are Orbit's numbers, not Instagram's.
+
+**Inviting new creators**
+
+- Numbers are read with [queries](growth.md#reading-the-numbers). There is no screen for them.
+- Someone who leaves and comes back later without the link isn't linked to the page that brought them.
+- Google refuses sign-in inside other apps, so the Google button isn't shown in Instagram's own browser. Email works there.
 
 **Running it**
 

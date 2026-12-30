@@ -15,6 +15,7 @@ Instagram is where the content lives. Orbit is where it gets organised and shown
 | Journeys | Found automatically, confirmed by the creator, corrected at any time, kept up to date |
 | Public pages | `/username` and `/username/journey/name` |
 | Analytics | Visits, clicks and opened episodes on Orbit pages |
+| Invitation | "Powered by Orbit" and a way to make your own on every public page and journey, and [where new creators come from](growth.md) |
 | Settings | Password, email, sessions, export, account deletion, search indexing, sync preferences |
 | Safety | Reporting a page, privacy, terms, data deletion, Meta's callbacks |
 
@@ -32,3 +33,4 @@ There is no button, page, table or half-built service for any of these:
 - Making journeys or episodes by hand, logging progress, milestones
 - Publishing to Instagram, scheduling, comments, messages, ads
 - Paid plans, payments, custom domains, native apps
+- Rewards, commissions, codes or rankings for bringing in new creators

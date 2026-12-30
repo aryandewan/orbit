@@ -23,6 +23,7 @@ Meta    ◄── graph.ts ◄── sync job ◄── scheduler calls /api/cro
 | `features/journeys` | Journeys, corrections, ordering; `detection/` is the engine |
 | `features/media` | Uploaded pictures |
 | `features/analytics`, `features/reports` | Counting visits, reporting a page |
+| `features/growth` | The invitation on public pages, and [where new creators come from](growth.md) |
 | `features/landing`, `features/samples` | The landing page and its made-up example creator |
 | `lib/` | Small shared parts: security, Supabase clients, dates, logging |
 | `config/` | Environment, sync settings, security headers |
@@ -38,7 +39,7 @@ A feature may use another feature's exported functions. Nothing in `lib/` knows 
 | Session | `lib/supabase/server.ts` | A signed-in creator. Row level security applies |
 | Public | `lib/supabase/public.ts` | Visitors. Can only call the two public functions |
 | Admin | `lib/supabase/admin.ts` | Syncing, uploads, rate limits, Meta's callbacks. Bypasses the rules, so every call names the owner |
-| Proxy | `proxy.ts` | Refreshes the session cookie on `/dashboard` and `/onboarding` |
+| Proxy | `proxy.ts` | Refreshes the session cookie on `/dashboard` and `/onboarding`, and sends signed-in people on from an invitation |
 
 There is no Supabase client in the browser. Session cookies are `httpOnly`, so scripts can't read them.
 
@@ -64,6 +65,8 @@ Public pages are cached for a minute under a tag per creator. Publishing, changi
 If the app runs as several instances, another instance can show the old page for up to about a minute.
 
 Private journeys never enter the cache: the database doesn't return them.
+
+Because the page is shared, it can't know who is looking. The few words that depend on it are swapped by the browser afterwards ([how](growth.md#where-it-appears)). Don't read the session in a public page: it would stop being cached for everyone.
 
 ### Missing pages answer 200
 
